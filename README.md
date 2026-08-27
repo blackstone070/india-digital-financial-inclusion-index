@@ -40,12 +40,16 @@ This repository includes a standalone, zero-dependency interactive dashboard (`i
 ├── index.html                      # Interactive visual dashboard (GitHub Pages ready)
 ├── LANDSCAPING_MEMO.md             # 6-page executive consulting strategy memo
 ├── DATA_DICTIONARY.md              # Indicator provenance, proxy construction & alignment log
+├── DERIVATION_WALKTHROUGH.md       # Live mathematical step-by-step proxy derivation guide
 ├── requirements.txt                # Python data science dependencies
 ├── data/
+│   ├── intermediate_inputs.csv     # Complete unaggregated component paper trail (22 columns)
+│   ├── intermediate_inputs.json    # JSON intermediate components
 │   ├── indicators_raw.csv          # Raw multi-source metrics for all 36 States/UTs
 │   └── indicators_raw.json         # JSON structured indicators
 ├── src/
-│   └── build_and_compute.py        # Python computation & sensitivity analysis pipeline
+│   ├── build_and_compute.py        # Python computation & sensitivity analysis pipeline
+│   └── derive_proxies_walkthrough.py # Live script re-deriving proxies step-by-step
 ├── output/
 │   ├── dfi_index_results.csv       # Scored dataset with dimension totals & ranks
 │   ├── dfi_index_results.json      # Structured results dataset
@@ -85,6 +89,9 @@ pip install -r requirements.txt
 
 # 3. Run computational engine
 python src/build_and_compute.py
+
+# 4. Re-derive proxies live step-by-step
+python src/derive_proxies_walkthrough.py
 ```
 
 ---
@@ -94,22 +101,24 @@ python src/build_and_compute.py
 ### For Commercial Fintechs (VC / Growth Stage)
 - **Primary Targets**: **Uttar Pradesh, Rajasthan, Madhya Pradesh**
 - **Playbook**:
-  1. *Voice-Enabled UPI (123Pay)*: Overcome literacy barriers with Hindi/Bhojpuri conversational interfaces.
-  2. *Sachet Merchant Credit*: Daily automated repayment loans (\$60–\$300) linked to merchant QR inflows.
-  3. *Agri-Mandi Invoice Financing*: Pre-harvest credit integration at APMC mandis.
+  1. *Voice-Enabled UPI (123Pay)*: Overcome literacy barriers with Hindi/Bhojpuri conversational interfaces (UP literacy: 22%, digital payment: 32% vs 81.4% accounts).
+  2. *Sachet Merchant Credit*: Daily automated repayment loans (\$60–\$300) linked to merchant QR inflows (UP CD ratio: 54.2%).
+  3. *Agri-Mandi Invoice Financing*: Pre-harvest credit integration at APMC mandis (MP credit penetration: 28%).
 
 ### For Impact NGOs & Donors (Social ROI)
 - **Primary Targets**: **Bihar, Jharkhand, Assam**
 - **Playbook**:
-  1. *BC Agent Liquidity Guarantee*: Establish \$600 revolving intraday float pools to eliminate cash-out dry-ups.
-  2. *Bank Sakhi Scaling*: Digital POS enablement for female SHG leaders.
-  3. *Dialect-Specific Cyber Literacy*: Interactive community simulations teaching fraud prevention and RBI grievance redressal.
+  1. *BC Agent Liquidity Guarantee*: Establish \$600 revolving intraday float pools to eliminate cash-out dry-ups (Bihar density: 29/100k, usage score: 8.28).
+  2. *Bank Sakhi Scaling*: Digital POS enablement for female SHG leaders (Jharkhand access score: 23.51).
+  3. *Dialect-Specific Cyber Literacy*: Interactive community simulations teaching fraud prevention and RBI grievance redressal (Jharkhand literacy: 19%).
 
 ---
 
 ## 📄 Documentation Links
 - 📖 [**Full Strategic Landscaping Memo**](LANDSCAPING_MEMO.md)
 - 📊 [**Data Dictionary & Provenance Log**](DATA_DICTIONARY.md)
+- 🧮 [**Mathematical Derivation Walkthrough**](DERIVATION_WALKTHROUGH.md)
+- 📋 [**Intermediate Component Inputs (CSV)**](data/intermediate_inputs.csv)
 
 ---
 
