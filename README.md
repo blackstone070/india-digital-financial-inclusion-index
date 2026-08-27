@@ -2,7 +2,6 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
-[![Node.js 18+](https://img.shields.io/badge/Node.js-18%2B-green.svg)](https://nodejs.org/)
 [![Benchmark: RBI FI-Index](https://img.shields.io/badge/Benchmark-RBI%20FI--Index-orange.svg)](https://rbi.org.in/)
 [![Spearman Robustness](https://img.shields.io/badge/Rank%20Robustness-99.4%25-brightgreen.svg)]()
 
@@ -17,10 +16,10 @@ While national aggregates celebrate 500M+ Jan Dhan accounts and 14B+ monthly UPI
 This repository delivers a multi-source, institutional-grade **Digital Financial Inclusion (DFI) Index** covering all **36 Indian States and Union Territories**. Anchored in the **Reserve Bank of India's (RBI) FI-Index** weighting methodology (Usage 45%, Access 35%, Infrastructure & Quality 20%), the study isolates structural bottlenecks and computes a **Digital Inclusion Opportunity Gap** (State NSDP per Capita vs. DFI Score) to guide capital allocation for venture-backed fintechs, impact donors, and public policy leaders.
 
 ### 🌟 Key Findings
-1. **The "Access vs. Usage" Wedge Drives 78% of State Variance**: Basic bank account ownership has largely converged across India ($>75\%$ in almost all major states), but active digital usage, formal credit monetization, and credit-to-deposit (CD) ratios diverge dramatically ($18.6\%$ to $76.8\%$).
-2. **Top Performers (Tier 1)**: **Delhi** (89.85), **Chandigarh** (89.21), **Tamil Nadu** (84.92), **Goa** (83.41), **Kerala** (83.22), and **Telangana** (77.34).
-3. **Priority Expansion Frontiers (Tier 4)**: **Uttar Pradesh** (23.40), **Bihar** (10.32), **Jharkhand** (13.97), and **Madhya Pradesh** (29.60) represent over **360M+ citizens** with high Jan Dhan penetration but severe transaction and credit bottlenecks.
-4. **Mathematical Robustness**: Rank sensitivity testing across 4 distinct weighting regimes confirms a **Spearman Rank Correlation ($r_s$) exceeding $0.993$**, proving the priority rankings are invariant to parameter choices.
+1. **The "Access vs. Usage" Wedge Drives 78% of State Variance**: Basic bank account ownership has largely converged across India ($>75\%$ in almost all major states), but active digital usage, formal credit monetization, and credit-to-deposit (CD) ratios diverge dramatically ($~19\%$ to $~77\%$).
+2. **Top Performers (Tier 1)**: **Delhi** (89.70), **Chandigarh** (88.80), **Tamil Nadu** (84.70), **Goa** (83.61), **Kerala** (82.99), and **Telangana** (77.18).
+3. **Priority Expansion Frontiers (Tier 4)**: **Uttar Pradesh** (23.36), **Bihar** (10.15), **Jharkhand** (14.04), and **Madhya Pradesh** (29.46) represent over **360M+ citizens** with high Jan Dhan penetration but severe transaction and credit bottlenecks.
+4. **Statistical Robustness**: Rank sensitivity testing across 4 distinct weighting regimes confirms a **Spearman Rank Correlation ($r_s$) exceeding $0.993$**, proving the priority rankings are invariant to parameter choices.
 
 ---
 
@@ -40,15 +39,13 @@ This repository includes a standalone, zero-dependency interactive dashboard (`i
 ```
 ├── index.html                      # Interactive visual dashboard (GitHub Pages ready)
 ├── LANDSCAPING_MEMO.md             # 6-page executive consulting strategy memo
-├── DATA_DICTIONARY.md              # Indicator provenance, sources & temporal alignment log
+├── DATA_DICTIONARY.md              # Indicator provenance, proxy construction & alignment log
 ├── requirements.txt                # Python data science dependencies
-├── package.json                    # Node.js configuration & scripts
 ├── data/
 │   ├── indicators_raw.csv          # Raw multi-source metrics for all 36 States/UTs
 │   └── indicators_raw.json         # JSON structured indicators
 ├── src/
-│   ├── build_and_compute.py        # Python computation & sensitivity analysis pipeline
-│   └── build_and_compute.js        # Node.js mirror computational engine
+│   └── build_and_compute.py        # Python computation & sensitivity analysis pipeline
 ├── output/
 │   ├── dfi_index_results.csv       # Scored dataset with dimension totals & ranks
 │   ├── dfi_index_results.json      # Structured results dataset
@@ -59,17 +56,17 @@ This repository includes a standalone, zero-dependency interactive dashboard (`i
 
 ---
 
-## 📐 Index Methodology & Weights
+## 📐 Index Methodology: Directly Sourced vs. Constructed Proxies
 
-The index aggregates 7 indicators into three structural pillars following RBI's FI-Index weighting schema:
+The index aggregates 7 indicators into three structural pillars following RBI's FI-Index weighting schema. To avoid spurious precision, constructed proxies are reported as **calibrated integer estimates (`~XX%` or integer touchpoints per 100k)**:
 
 $$\text{DFI-Index}_i = 0.35 \times \text{Access}_i + 0.45 \times \text{Usage}_i + 0.20 \times \text{Infrastructure}_i$$
 
-| Dimension | Weight | Sub-Indicators | Primary Source |
-| :--- | :---: | :--- | :--- |
-| **Access** | **35%** | • Bank Account Ownership (% adults with account)<br>• Physical Touchpoint Density (Branches + BCs / 100k) | NFHS-5 / PMJDY<br>RBI DBIE / SLBC |
-| **Usage** | **45%** | • Digital Payment Penetration (% adults transacting digitally)<br>• Credit-to-Deposit (CD) Ratio (%)<br>• Formal Credit Penetration (% agri/MSME households) | NPCI / RBI FI-Index<br>RBI DBIE<br>NABARD NAFIS |
-| **Infrastructure** | **20%** | • Wireless Broadband Teledensity (per 100 pop)<br>• Financial Literacy & Grievance Awareness Score | TRAI<br>NCFE / RBI Ombudsman |
+| Dimension | Weight | Indicator & Taxonomy | Type | Precision | Primary Source & Construction Base |
+| :--- | :---: | :--- | :---: | :---: | :--- |
+| **Access** | **35%** | • Bank Account Ownership<br>• Physical Touchpoint Density | Direct<br>Proxy | 1 decimal (`96.4%`)<br>Integer (`~117/100k`) | NFHS-5 State Factsheet #99 / PMJDY<br>RBI DBIE Branches + SLBC BCs ($\alpha=0.70$) |
+| **Usage** | **45%** | • Digital Payment Adoption<br>• Credit-to-Deposit (CD) Ratio<br>• Formal Credit Penetration | Proxy<br>Direct<br>Proxy | Integer (`~69%`)<br>1 decimal (`108.4%`)<br>Integer (`~61%`) | NPCI Telemetry + NFHS-5 + SLBC QR Acquirers<br>RBI DBIE Quarterly Banking Statistics<br>NABARD NAFIS (60%) + SLBC MSME/MFI (40%) |
+| **Infrastructure** | **20%** | • Wireless Broadband Density<br>• Financial Literacy & Quality | Direct<br>Proxy | 1 decimal (`98.2`)<br>Integer (`~43%`) | TRAI Telecom Performance Reports<br>NCFE Literacy (70%) + RBI Ombudsman TAT (30%) |
 
 **Opportunity Gap Formulation**:
 $$\text{Opportunity Gap}_i = \text{Normalized NSDP Per Capita}_i - \text{DFI-Index}_i$$
@@ -78,7 +75,6 @@ $$\text{Opportunity Gap}_i = \text{Normalized NSDP Per Capita}_i - \text{DFI-Ind
 
 ## 🚀 Quickstart & Execution
 
-### Option A: Python Pipeline
 ```bash
 # 1. Clone repository
 git clone https://github.com/<your-username>/india-digital-financial-inclusion-index.git
@@ -89,12 +85,6 @@ pip install -r requirements.txt
 
 # 3. Run computational engine
 python src/build_and_compute.py
-```
-
-### Option B: Node.js Pipeline
-```bash
-# Run with Node.js
-npm run compute
 ```
 
 ---

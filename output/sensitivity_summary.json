@@ -1,69 +1,69 @@
 {
-  "spearman_rank_corr_model_a_vs_equal_weights_b": 0.9943,
-  "spearman_rank_corr_model_a_vs_usage_heavy_c": 0.9964,
+  "spearman_rank_corr_model_a_vs_equal_weights_b": 0.9938,
+  "spearman_rank_corr_model_a_vs_usage_heavy_c": 0.9959,
   "spearman_rank_corr_model_a_vs_access_heavy_d": 0.9936,
   "total_states": 36,
   "top_5_states": [
     {
       "state_name": "Delhi",
-      "rank": 1,
-      "score": 89.85,
+      "dfi_rank": 1,
+      "dfi_index": 89.69997678626706,
       "tier": "Tier 1: Frontrunners"
     },
     {
       "state_name": "Chandigarh",
-      "rank": 2,
-      "score": 89.21,
+      "dfi_rank": 2,
+      "dfi_index": 88.79622902401955,
       "tier": "Tier 1: Frontrunners"
     },
     {
       "state_name": "Tamil Nadu",
-      "rank": 3,
-      "score": 84.92,
+      "dfi_rank": 3,
+      "dfi_index": 84.70402707713146,
       "tier": "Tier 1: Frontrunners"
     },
     {
       "state_name": "Goa",
-      "rank": 4,
-      "score": 83.41,
+      "dfi_rank": 4,
+      "dfi_index": 83.60991849280927,
       "tier": "Tier 1: Frontrunners"
     },
     {
       "state_name": "Kerala",
-      "rank": 5,
-      "score": 83.22,
+      "dfi_rank": 5,
+      "dfi_index": 82.98861413641578,
       "tier": "Tier 1: Frontrunners"
     }
   ],
   "bottom_5_states": [
     {
       "state_name": "Arunachal Pradesh",
-      "rank": 32,
-      "score": 14.58,
+      "dfi_rank": 32,
+      "dfi_index": 14.749245870388885,
       "tier": "Tier 4: Aspirants"
     },
     {
       "state_name": "Jharkhand",
-      "rank": 33,
-      "score": 13.97,
+      "dfi_rank": 33,
+      "dfi_index": 14.044183323243317,
       "tier": "Tier 4: Aspirants"
     },
     {
       "state_name": "Meghalaya",
-      "rank": 34,
-      "score": 11.56,
+      "dfi_rank": 34,
+      "dfi_index": 11.481226327630576,
       "tier": "Tier 4: Aspirants"
     },
     {
       "state_name": "Bihar",
-      "rank": 35,
-      "score": 10.32,
+      "dfi_rank": 35,
+      "dfi_index": 10.145452897431332,
       "tier": "Tier 4: Aspirants"
     },
     {
       "state_name": "Nagaland",
-      "rank": 36,
-      "score": 0.56,
+      "dfi_rank": 36,
+      "dfi_index": 0.5882493350610376,
       "tier": "Tier 4: Aspirants"
     }
   ],
@@ -71,41 +71,41 @@
     {
       "state_name": "Sikkim",
       "opportunity_rank": 1,
-      "opportunity_gap": 47.26,
+      "opportunity_gap": 47.302058968521195,
       "nsdp_per_capita_inr": 505000,
-      "dfi_index": 52.74,
+      "dfi_index": 52.697941031478805,
       "quadrant": "Q1: Maturing Leaders (High DFI, High Income)"
     },
     {
       "state_name": "Nagaland",
       "opportunity_rank": 2,
-      "opportunity_gap": 17.38,
+      "opportunity_gap": 17.351642744807844,
       "nsdp_per_capita_inr": 135000,
-      "dfi_index": 0.56,
+      "dfi_index": 0.5882493350610376,
       "quadrant": "Q4: Foundational Frontier (Low DFI, Low Income)"
     },
     {
       "state_name": "Arunachal Pradesh",
       "opportunity_rank": 3,
-      "opportunity_gap": 17.33,
+      "opportunity_gap": 17.16304296344827,
       "nsdp_per_capita_inr": 198000,
-      "dfi_index": 14.58,
+      "dfi_index": 14.749245870388885,
       "quadrant": "Q4: Foundational Frontier (Low DFI, Low Income)"
     },
     {
       "state_name": "Goa",
       "opportunity_rank": 4,
-      "opportunity_gap": 9.28,
+      "opportunity_gap": 9.08673190229905,
       "nsdp_per_capita_inr": 472070,
-      "dfi_index": 83.41,
+      "dfi_index": 83.60991849280927,
       "quadrant": "Q1: Maturing Leaders (High DFI, High Income)"
     },
     {
       "state_name": "Dadra and Nagar Haveli and Daman and Diu",
       "opportunity_rank": 5,
-      "opportunity_gap": 6.75,
+      "opportunity_gap": 6.6944050800404895,
       "nsdp_per_capita_inr": 310000,
-      "dfi_index": 50.01,
+      "dfi_index": 50.057700205295816,
       "quadrant": "Q1: Maturing Leaders (High DFI, High Income)"
     }
   ]
