@@ -1,0 +1,13 @@
+{
+  "name": "india-digital-financial-inclusion-index",
+  "version": "1.0.0",
+  "description": "Indian State-Level Digital Financial Inclusion (DFI) Index & Strategic Landscaping Study",
+  "main": "src/build_and_compute.js",
+  "scripts": {
+    "compute": "node src/build_and_compute.js",
+    "compute:py": "python src/build_and_compute.py"
+  },
+  "keywords": ["financial-inclusion", "india", "rbi", "fintech", "public-policy", "index"],
+  "author": "Devesh Joshi",
+  "license": "MIT"
+}
