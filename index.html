@@ -1,571 +1,547 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>India State-Level Digital Financial Inclusion (DFI) Index Exhibit</title>
-  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
-  <style>
-    .state-cell {
-      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .state-cell:hover {
-      transform: translateY(-2px) scale(1.02);
-      z-index: 10;
-    }
-    .active-state {
-      outline: 2px solid #3b82f6;
-      box-shadow: 0 0 12px rgba(59, 130, 246, 0.4);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>India State-Level Digital Financial Inclusion (DFI) Index Exhibit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EAE4D6;
+    --card:#F6F2E7;
+    --ink:#242C24;
+    --ink-soft:#5B6358;
+    --indigo:#2B4568;
+    --marigold:#B9822C;
+    --sealwax:#8A3324;
+    --sage:#5C6B4C;
+    --line:#CBC1A7;
+    --line-soft:#DED6C1;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      repeating-linear-gradient(to bottom, rgba(36,44,36,0.045) 0px, rgba(36,44,36,0.045) 1px, transparent 1px, transparent 27px),
+      var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    padding:28px 20px 60px;
+  }
+  .wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:22px;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--ink-soft);display:inline-block;}
+
+  /* ---------- Cover / header ---------- */
+  .cover{
+    position:relative;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-top:4px solid var(--indigo);
+    padding:30px 32px 26px;
+  }
+  .stamp{
+    position:absolute; top:22px; right:26px;
+    border:2px solid var(--sealwax); color:var(--sealwax);
+    padding:5px 10px; transform:rotate(3deg);
+    font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.14em;
+    text-transform:uppercase; border-radius:2px; opacity:.88; line-height:1.4; text-align:center;
+  }
+  h1{
+    font-family:'Fraunces',serif; font-weight:600; font-optical-sizing:auto;
+    font-size:clamp(26px,3.4vw,38px); line-height:1.08; margin:14px 0 0; letter-spacing:-0.01em;
+  }
+  .question{
+    margin:16px 0 0; padding-left:16px; border-left:2px solid var(--marigold);
+    font-family:'Fraunces',serif; font-style:italic; font-weight:500;
+    font-size:15.5px; color:var(--ink-soft); max-width:760px; line-height:1.55;
+  }
+
+  /* ---------- Weighting tab strip ---------- */
+  .tabstrip{margin-top:24px;}
+  .tabstrip-label{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px;}
+  .tabs{display:flex;flex-wrap:wrap;gap:2px;}
+  .tab{
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.03em;
+    background:var(--paper); border:1px solid var(--line); border-bottom:none;
+    padding:9px 14px; border-radius:5px 5px 0 0; cursor:pointer; color:var(--ink-soft);
+    position:relative; top:1px;
+  }
+  .tab.active{background:var(--card);border-color:var(--indigo);color:var(--indigo);font-weight:600;}
+  .tab-body{border-top:1.5px solid var(--indigo);padding-top:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+  .robustness{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--ink-soft);}
+  .robustness strong{color:var(--sage);}
+
+  /* ---------- KPI ribbon ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px;}
+  .kpi{background:var(--paper);border:1px solid var(--line-soft);border-radius:3px;padding:12px 14px;}
+  .kpi .label{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);}
+  .kpi .value{font-family:'Fraunces',serif;font-weight:600;font-size:21px;margin-top:3px;color:var(--indigo);}
+  .kpi .sub{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ink-soft);margin-top:2px;}
+
+  /* ---------- Main two-column grid ---------- */
+  .main-grid{display:grid;grid-template-columns:7fr 5fr;gap:20px;}
+  @media(max-width:900px){.main-grid{grid-template-columns:1fr;} .kpis{grid-template-columns:repeat(2,1fr);}}
+
+  .panel{background:var(--card);border:1px solid var(--line);padding:20px;border-radius:2px;}
+  .panel h2{font-family:'Fraunces',serif;font-weight:600;font-size:17px;margin:0 0 2px;}
+  .panel .desc{font-size:12px;color:var(--ink-soft);margin:0 0 14px;}
+
+  .legend{display:flex;gap:12px;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--ink-soft);margin-bottom:12px;}
+  .legend span{display:inline-flex;align-items:center;gap:5px;}
+  .swatch{width:8px;height:8px;border-radius:50%;display:inline-block;}
+
+  .regions{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+  .region-filter{
+    font-family:'IBM Plex Mono',monospace;font-size:10.5px;padding:5px 10px;border-radius:3px;
+    border:1px solid var(--line); background:var(--paper); color:var(--ink-soft); cursor:pointer;
+  }
+  .region-filter.active{background:var(--indigo);border-color:var(--indigo);color:var(--card);}
+
+  /* ---------- State catalog grid ---------- */
+  #state-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-height:440px;overflow-y:auto;padding-right:4px;}
+  @media(max-width:640px){#state-grid{grid-template-columns:repeat(2,1fr);}}
+  .state-card{
+    background:var(--paper); border:1px solid var(--line-soft); border-left:4px solid var(--tier-color,#999);
+    border-radius:2px; padding:8px 9px 8px 12px; cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease;
+    display:flex;flex-direction:column;gap:4px;
+  }
+  .state-card:hover{transform:translateY(-2px);box-shadow:0 5px 12px rgba(36,44,36,.10);}
+  .state-card.selected{outline:2px solid var(--indigo);outline-offset:0;}
+  .state-card .row1{display:flex;justify-content:space-between;align-items:baseline;}
+  .state-card .name{font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .state-card .rank{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ink-soft);}
+  .state-card .row2{display:flex;justify-content:space-between;align-items:baseline;}
+  .state-card .region{font-size:10px;color:var(--ink-soft);}
+  .state-card .score{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:14px;color:var(--tier-color,#999);}
+
+  /* ---------- Detail / case file panel ---------- */
+  .case-head{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:12px;border-bottom:1px solid var(--line-soft);}
+  .tier-stamp{
+    display:inline-block; border:2px solid var(--tier-color,#999); color:var(--tier-color,#999);
+    padding:3px 9px; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.12em;
+    text-transform:uppercase; transform:rotate(-2deg); border-radius:2px;
+  }
+  .case-head h3{font-family:'Fraunces',serif;font-weight:600;font-size:22px;margin:8px 0 2px;}
+  .case-head .region-line{font-size:11.5px;color:var(--ink-soft);}
+  .case-head .rank-box{text-align:right;}
+  .case-head .rank-box .lbl{font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.1em;}
+  .case-head .rank-box .num{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:26px;color:var(--indigo);line-height:1;}
+  .case-head .rank-box .scoreval{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft);}
+
+  .ledger-bars{display:flex;flex-direction:column;gap:13px;margin:16px 0;}
+  .ledger-row .top{display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px;}
+  .ledger-row .top .dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:6px;}
+  .ledger-row .top .val{font-family:'IBM Plex Mono',monospace;font-weight:600;}
+  .ledger-track{
+    height:8px;border:1px solid var(--line);border-radius:1px;overflow:hidden;
+    background:repeating-linear-gradient(to right, transparent 0 9%, var(--line-soft) 9% calc(9% + 1px));
+  }
+  .ledger-fill{height:100%;transition:width .4s ease;}
+
+  .metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding-top:12px;border-top:1px solid var(--line-soft);}
+  .metric{background:var(--paper);border:1px solid var(--line-soft);border-radius:2px;padding:8px 9px;}
+  .metric .tag{font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;padding:1px 5px;border-radius:8px;margin-left:5px;}
+  .tag-direct{background:rgba(43,69,104,.12);color:var(--indigo);}
+  .tag-proxy{background:rgba(138,51,36,.12);color:var(--sealwax);}
+  .metric .label{font-size:10.5px;color:var(--ink-soft);}
+  .metric .val{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:14px;margin-top:2px;}
+  .val-proxy{border-bottom:2px dotted var(--sealwax);display:inline-block;}
+
+  .memo{
+    margin-top:16px;padding:12px 14px;background:rgba(43,69,104,.07);
+    border-left:3px solid var(--marigold);border-radius:0 2px 2px 0;
+  }
+  .memo .tag-line{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--marigold);margin-bottom:4px;font-weight:600;}
+  .memo p{margin:0;font-size:12.5px;line-height:1.55;color:var(--ink);}
+
+  /* ---------- Bottom grid: quadrant + dispatches ---------- */
+  .bottom-grid{display:grid;grid-template-columns:7fr 5fr;gap:20px;margin-top:2px;}
+  @media(max-width:900px){.bottom-grid{grid-template-columns:1fr;}}
+
+  .quad-wrap{position:relative;padding:26px 10px 10px 10px;}
+  .quad-axis-y{position:absolute;left:-2px;top:0;bottom:10px;writing-mode:vertical-rl;transform:rotate(180deg);
+    font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--ink-soft);letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between;}
+  .quad-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;min-height:290px;}
+  .quad-cell{border:1px dashed var(--line);border-radius:2px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;}
+  .quad-cell .qhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;}
+  .quad-cell .qname{font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600;letter-spacing:.04em;}
+  .quad-cell .qcoord{font-family:'IBM Plex Mono',monospace;font-size:8.5px;color:var(--ink-soft);}
+  .quad-cell .qdesc{font-size:11px;color:var(--ink-soft);line-height:1.4;margin:0 0 8px;}
+  .chip-row{display:flex;flex-wrap:wrap;gap:4px;}
+  .chip{font-family:'IBM Plex Mono',monospace;font-size:9.5px;padding:2px 6px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer;}
+  .chip:hover{background:var(--indigo);color:var(--card);border-color:var(--indigo);}
+
+  .q1{background:rgba(43,69,104,.06);} .q2{background:rgba(92,107,76,.07);}
+  .q3{background:rgba(185,130,44,.08);} .q4{background:rgba(138,51,36,.06);}
+
+  .dispatches{display:flex;flex-direction:column;gap:9px;}
+  .dispatch{
+    background:var(--paper);border:1px solid var(--line-soft);border-radius:2px;padding:11px 13px;cursor:pointer;
+    transition:border-color .15s ease;
+  }
+  .dispatch:hover{border-color:var(--indigo);}
+  .dispatch .drow{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+  .dispatch .dlabel{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--marigold);font-weight:600;}
+  .dispatch .dtitle{font-family:'Fraunces',serif;font-weight:600;font-size:13.5px;margin-top:2px;}
+  .dispatch .dscore{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft);white-space:nowrap;}
+  .dispatch p{margin:6px 0 0;font-size:11.5px;color:var(--ink-soft);line-height:1.5;}
+</style>
 </head>
-<body class="bg-transparent text-[var(--foreground)] antialiased p-4 md:p-6 font-sans">
-  <div class="max-w-7xl mx-auto space-y-6">
+<body>
+<div class="wrap">
 
-    <!-- Header & Executive KPI Ribbon -->
-    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 shadow-sm">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div>
-          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 text-xs font-semibold uppercase tracking-wider mb-2">
-            Strategic Landscaping Exhibit • 36 States & UTs
-          </div>
-          <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-[var(--foreground)]">
-            India State-Level Digital Financial Inclusion (DFI) Index
-          </h1>
-          <p class="text-[var(--muted-foreground)] text-sm md:text-base mt-1 max-w-3xl">
-            A multi-dimensional benchmarking framework modeled on the RBI FI-Index (Usage 45%, Access 35%, Infrastructure 20%) identifying high-ROI expansion targets for fintechs and NGOs.
-          </p>
-        </div>
-        
-        <!-- Sensitivity Model Toggle -->
-        <div class="bg-[var(--sidebar)] p-3 rounded-xl border border-[var(--border)] shrink-0">
-          <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1.5 uppercase tracking-wider">
-            Weighting Sensitivity Model
-          </label>
-          <div class="grid grid-cols-2 gap-1.5 text-xs font-medium">
-            <button onclick="setModel('model_a')" id="btn-model_a" class="px-2.5 py-1.5 rounded-lg bg-blue-600 text-white shadow-sm transition">
-              RBI Baseline (35/45/20)
-            </button>
-            <button onclick="setModel('model_c')" id="btn-model_c" class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] hover:bg-black/5 dark:hover:bg-white/5 transition">
-              Fintech Usage (20/60/20)
-            </button>
-            <button onclick="setModel('model_b')" id="btn-model_b" class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] hover:bg-black/5 dark:hover:bg-white/5 transition">
-              Equal Weights (33/33/33)
-            </button>
-            <button onclick="setModel('model_d')" id="btn-model_d" class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] hover:bg-black/5 dark:hover:bg-white/5 transition">
-              Access Heavy (50/30/20)
-            </button>
-          </div>
-          <div class="mt-2 text-[11px] text-[var(--muted-foreground)] flex items-center justify-between">
-            <span>Spearman $r_s$: <strong id="model-spearman" class="text-emerald-500 font-mono">1.0000</strong></span>
-            <span class="text-xs">Robustness: <strong>99.3%+</strong></span>
-          </div>
-        </div>
+  <!-- Cover -->
+  <div class="cover">
+    <div class="stamp">Exhibit No. 07<br>RBI FI-Index Benchmark</div>
+    <div class="eyebrow">Strategic Landscaping Exhibit &middot; 36 States &amp; UTs</div>
+    <h1>India State-Level Digital Financial Inclusion Index</h1>
+    <p class="question">&ldquo;Which Indian states are underserved on digital financial inclusion relative to their economic activity, and where should a fintech or NGO prioritize expansion for maximum social and commercial ROI?&rdquo;</p>
+
+    <div class="tabstrip">
+      <div class="tabstrip-label">Weighting Sensitivity Model</div>
+      <div class="tabs">
+        <div class="tab active" id="btn-model_a" onclick="setModel('model_a')">RBI Baseline &middot; 35/45/20</div>
+        <div class="tab" id="btn-model_c" onclick="setModel('model_c')">Fintech Usage &middot; 20/60/20</div>
+        <div class="tab" id="btn-model_b" onclick="setModel('model_b')">Equal Weights &middot; 33/33/33</div>
+        <div class="tab" id="btn-model_d" onclick="setModel('model_d')">Access Heavy &middot; 50/30/20</div>
       </div>
-
-      <!-- Quick KPI Stats -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-5 border-t border-[var(--border)]">
-        <div class="p-3 bg-[var(--sidebar)] rounded-xl border border-[var(--border)]">
-          <div class="text-xs text-[var(--muted-foreground)]">National Index Mean</div>
-          <div class="text-xl font-bold font-mono mt-0.5 text-blue-500" id="stat-mean">50.15</div>
-          <div class="text-[11px] text-[var(--muted-foreground)]">RBI Benchmark align: 60.1</div>
-        </div>
-        <div class="p-3 bg-[var(--sidebar)] rounded-xl border border-[var(--border)]">
-          <div class="text-xs text-[var(--muted-foreground)]">Top Performer</div>
-          <div class="text-xl font-bold mt-0.5 text-emerald-500 truncate" id="stat-top">Delhi / Tamil Nadu</div>
-          <div class="text-[11px] text-[var(--muted-foreground)]" id="stat-top-score">DFI Score: 89.70</div>
-        </div>
-        <div class="p-3 bg-[var(--sidebar)] rounded-xl border border-[var(--border)]">
-          <div class="text-xs text-[var(--muted-foreground)]">Priority Expansion Zone</div>
-          <div class="text-xl font-bold mt-0.5 text-amber-500 truncate" id="stat-gap">UP & Bihar</div>
-          <div class="text-[11px] text-[var(--muted-foreground)]">360M+ Pop / Low Usage</div>
-        </div>
-        <div class="p-3 bg-[var(--sidebar)] rounded-xl border border-[var(--border)]">
-          <div class="text-xs text-[var(--muted-foreground)]">Access vs Usage Wedge</div>
-          <div class="text-xl font-bold font-mono mt-0.5 text-rose-500">2.4x Variance</div>
-          <div class="text-[11px] text-[var(--muted-foreground)]">Usage drives 78% disparity</div>
-        </div>
+      <div class="tab-body">
+        <span class="robustness">Spearman r<sub>s</sub> vs. baseline: <strong id="model-spearman">1.0000</strong></span>
+        <span class="robustness">Rank robustness: <strong>99.3%+</strong> across all regimes</span>
       </div>
     </div>
 
-    <!-- Main Dual Panel: Map / Cartogram + State Detail Card -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-
-      <!-- Left Column: Interactive State Map & Cartogram Grid (7 cols) -->
-      <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm space-y-4">
-        <div class="flex items-center justify-between">
-          <div>
-            <h2 class="text-base font-bold text-[var(--foreground)]">State Geographic & Regional Cartogram</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Click any state tile to inspect dimension breakdown & expansion potential</p>
-          </div>
-          <div class="flex items-center gap-2 text-xs">
-            <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Frontrunner
-            <span class="inline-block w-2.5 h-2.5 rounded-full bg-blue-500"></span> Achiever
-            <span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-500"></span> Performer
-            <span class="inline-block w-2.5 h-2.5 rounded-full bg-rose-500"></span> Aspirant
-          </div>
-        </div>
-
-        <!-- Filter by Region -->
-        <div class="flex flex-wrap gap-1.5 text-xs">
-          <button onclick="filterRegion('ALL')" class="region-filter px-2.5 py-1 rounded-md bg-blue-600 text-white font-medium">All Regions</button>
-          <button onclick="filterRegion('South')" class="region-filter px-2.5 py-1 rounded-md bg-[var(--sidebar)] border border-[var(--border)] text-[var(--foreground)] hover:bg-black/5 dark:hover:bg-white/5">South</button>
-          <button onclick="filterRegion('North')" class="region-filter px-2.5 py-1 rounded-md bg-[var(--sidebar)] border border-[var(--border)] text-[var(--foreground)] hover:bg-black/5 dark:hover:bg-white/5">North</button>
-          <button onclick="filterRegion('West')" class="region-filter px-2.5 py-1 rounded-md bg-[var(--sidebar)] border border-[var(--border)] text-[var(--foreground)] hover:bg-black/5 dark:hover:bg-white/5">West</button>
-          <button onclick="filterRegion('East')" class="region-filter px-2.5 py-1 rounded-md bg-[var(--sidebar)] border border-[var(--border)] text-[var(--foreground)] hover:bg-black/5 dark:hover:bg-white/5">East</button>
-          <button onclick="filterRegion('Central')" class="region-filter px-2.5 py-1 rounded-md bg-[var(--sidebar)] border border-[var(--border)] text-[var(--foreground)] hover:bg-black/5 dark:hover:bg-white/5">Central</button>
-          <button onclick="filterRegion('North-East')" class="region-filter px-2.5 py-1 rounded-md bg-[var(--sidebar)] border border-[var(--border)] text-[var(--foreground)] hover:bg-black/5 dark:hover:bg-white/5">North-East</button>
-          <button onclick="filterRegion('UT')" class="region-filter px-2.5 py-1 rounded-md bg-[var(--sidebar)] border border-[var(--border)] text-[var(--foreground)] hover:bg-black/5 dark:hover:bg-white/5">UTs</button>
-        </div>
-
-        <!-- Responsive State Tiles Grid -->
-        <div id="state-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 max-h-[460px] overflow-y-auto pr-1">
-          <!-- Populated dynamically -->
-        </div>
-      </div>
-
-      <!-- Right Column: State Deep-Dive Profile Card (5 cols) -->
-      <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm flex flex-col justify-between" id="state-detail-panel">
-        <div>
-          <div class="flex items-start justify-between pb-3 border-b border-[var(--border)]">
-            <div>
-              <span id="detail-tier-badge" class="px-2 py-0.5 rounded text-[11px] font-bold uppercase bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
-                Tier 1: Frontrunner
-              </span>
-              <h3 id="detail-state-name" class="text-xl font-bold text-[var(--foreground)] mt-1.5">Tamil Nadu</h3>
-              <p id="detail-region" class="text-xs text-[var(--muted-foreground)]">Southern Region • Pop. ~76M</p>
-            </div>
-            <div class="text-right">
-              <div class="text-xs text-[var(--muted-foreground)]">DFI Rank</div>
-              <div id="detail-rank" class="text-2xl font-black font-mono text-blue-500">#3</div>
-              <div id="detail-score" class="text-xs font-semibold text-[var(--muted-foreground)] font-mono">Score: 84.70</div>
-            </div>
-          </div>
-
-          <!-- Dimension Bars -->
-          <div class="space-y-3.5 my-4">
-            <div>
-              <div class="flex justify-between text-xs font-medium mb-1">
-                <span class="flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-blue-500"></span> Usage Sub-Index (45% Wt)
-                </span>
-                <span id="bar-val-usage" class="font-mono font-bold text-blue-500">94.6 / 100</span>
-              </div>
-              <div class="w-full bg-[var(--sidebar)] h-2.5 rounded-full overflow-hidden border border-[var(--border)]">
-                <div id="bar-usage" class="bg-blue-500 h-full rounded-full transition-all duration-500" style="width: 94.6%"></div>
-              </div>
-            </div>
-
-            <div>
-              <div class="flex justify-between text-xs font-medium mb-1">
-                <span class="flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-indigo-500"></span> Access Sub-Index (35% Wt)
-                </span>
-                <span id="bar-val-access" class="font-mono font-bold text-indigo-500">85.6 / 100</span>
-              </div>
-              <div class="w-full bg-[var(--sidebar)] h-2.5 rounded-full overflow-hidden border border-[var(--border)]">
-                <div id="bar-access" class="bg-indigo-500 h-full rounded-full transition-all duration-500" style="width: 85.6%"></div>
-              </div>
-            </div>
-
-            <div>
-              <div class="flex justify-between text-xs font-medium mb-1">
-                <span class="flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-teal-500"></span> Infrastructure & Quality (20% Wt)
-                </span>
-                <span id="bar-val-infra" class="font-mono font-bold text-teal-500">60.8 / 100</span>
-              </div>
-              <div class="w-full bg-[var(--sidebar)] h-2.5 rounded-full overflow-hidden border border-[var(--border)]">
-                <div id="bar-infra" class="bg-teal-500 h-full rounded-full transition-all duration-500" style="width: 60.8%"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Indicator Key Metrics Grid with Honest Proxy Precision -->
-          <div class="grid grid-cols-2 gap-2 text-xs pt-3 border-t border-[var(--border)]">
-            <div class="p-2 rounded-lg bg-[var(--sidebar)] border border-[var(--border)]">
-              <span class="text-[var(--muted-foreground)] block text-[11px]">Bank Acct Ownership <span class="text-[9px] text-blue-500">[Direct]</span></span>
-              <span id="metric-acct" class="font-bold text-sm font-mono text-[var(--foreground)]">96.4%</span>
-            </div>
-            <div class="p-2 rounded-lg bg-[var(--sidebar)] border border-[var(--border)]">
-              <span class="text-[var(--muted-foreground)] block text-[11px]">Digital Pay Adopt <span class="text-[9px] text-amber-500">[Proxy]</span></span>
-              <span id="metric-pay" class="font-bold text-sm font-mono text-emerald-500">~69%</span>
-            </div>
-            <div class="p-2 rounded-lg bg-[var(--sidebar)] border border-[var(--border)]">
-              <span class="text-[var(--muted-foreground)] block text-[11px]">CD Ratio <span class="text-[9px] text-blue-500">[Direct]</span></span>
-              <span id="metric-cd" class="font-bold text-sm font-mono text-[var(--foreground)]">108.4%</span>
-            </div>
-            <div class="p-2 rounded-lg bg-[var(--sidebar)] border border-[var(--border)]">
-              <span class="text-[var(--muted-foreground)] block text-[11px]">NSDP Per Capita <span class="text-[9px] text-blue-500">[Direct]</span></span>
-              <span id="metric-nsdp" class="font-bold text-sm font-mono text-blue-500">₹2,75,691</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Strategy Recommendation Box -->
-        <div class="mt-4 p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 text-xs">
-          <div class="font-bold text-blue-600 dark:text-blue-400 flex items-center gap-1.5 mb-1">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-            Strategic Playbook Recommendation:
-          </div>
-          <p id="detail-recommendation" class="text-[var(--foreground)] leading-relaxed">
-            Matured market with high credit velocity. Deploy advanced wealth-tech, merchant credit scoring, and MSME supply chain financing.
-          </p>
-        </div>
-      </div>
+    <div class="kpis">
+      <div class="kpi"><div class="label">National Index Mean</div><div class="value" id="stat-mean">50.15</div><div class="sub">RBI benchmark align: 60.1</div></div>
+      <div class="kpi"><div class="label">Top Performer</div><div class="value" id="stat-top" style="font-size:16px;">Delhi / Tamil Nadu</div><div class="sub" id="stat-top-score">DFI score: 89.70</div></div>
+      <div class="kpi"><div class="label">Priority Expansion Zone</div><div class="value" id="stat-gap" style="font-size:16px;color:var(--sealwax);">UP &amp; Bihar</div><div class="sub">360M+ population, low usage</div></div>
+      <div class="kpi"><div class="label">Access vs Usage Wedge</div><div class="value" style="color:var(--sealwax);">2.4&times; variance</div><div class="sub">Usage drives 78% of disparity</div></div>
     </div>
-
-    <!-- Bottom Row: Opportunity Matrix Quadrant Chart & Archetype Comparison -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-
-      <!-- Opportunity Matrix Quadrant (7 cols) -->
-      <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm space-y-4">
-        <div class="flex items-center justify-between">
-          <div>
-            <h2 class="text-base font-bold text-[var(--foreground)]">Economic Prosperity vs. Digital Inclusion Matrix</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Identifying under-served commercial potential (NSDP per Capita vs DFI Index)</p>
-          </div>
-          <span class="text-xs font-semibold px-2 py-0.5 rounded bg-[var(--sidebar)] border border-[var(--border)] text-[var(--muted-foreground)]">
-            4 Quadrant Taxonomy
-          </span>
-        </div>
-
-        <!-- Visual Quadrant Grid Container -->
-        <div class="grid grid-cols-2 gap-3 min-h-[300px]">
-          <!-- Q2: Digital Outperformers -->
-          <div class="p-3.5 rounded-xl bg-teal-500/5 border border-teal-500/20 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-1">
-                <span class="text-xs font-bold text-teal-600 dark:text-teal-400 uppercase">Q2: Outperformers</span>
-                <span class="text-[10px] bg-teal-500/10 px-1.5 py-0.5 rounded text-teal-600 font-mono">High DFI / Med NSDP</span>
-              </div>
-              <p class="text-[11px] text-[var(--muted-foreground)] leading-tight mb-2">
-                High institutional adoption outpacing state income baseline.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-1" id="quadrant-q2-chips">
-              <!-- AP, Punjab, HP -->
-            </div>
-          </div>
-
-          <!-- Q1: Maturing Leaders -->
-          <div class="p-3.5 rounded-xl bg-blue-500/5 border border-blue-500/20 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-1">
-                <span class="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase">Q1: Maturing Leaders</span>
-                <span class="text-[10px] bg-blue-500/10 px-1.5 py-0.5 rounded text-blue-600 font-mono">High DFI / High NSDP</span>
-              </div>
-              <p class="text-[11px] text-[var(--muted-foreground)] leading-tight mb-2">
-                Saturated digital payments & high credit monetisation.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-1" id="quadrant-q1-chips">
-              <!-- TN, KL, GA, KA, MH, DL, TS -->
-            </div>
-          </div>
-
-          <!-- Q4: Foundational Frontier -->
-          <div class="p-3.5 rounded-xl bg-rose-500/5 border border-rose-500/20 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-1">
-                <span class="text-xs font-bold text-rose-600 dark:text-rose-400 uppercase">Q4: Foundational Frontier</span>
-                <span class="text-[10px] bg-rose-500/10 px-1.5 py-0.5 rounded text-rose-600 font-mono">Low DFI / Low NSDP</span>
-              </div>
-              <p class="text-[11px] text-[var(--muted-foreground)] leading-tight mb-2">
-                Massive population scale with severe usage bottlenecks.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-1" id="quadrant-q4-chips">
-              <!-- UP, BR, JH, MP, AS, OD, CT -->
-            </div>
-          </div>
-
-          <!-- Q3: High-Yield Opportunity / Lagging Giants -->
-          <div class="p-3.5 rounded-xl bg-amber-500/5 border border-amber-500/20 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-1">
-                <span class="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase">Q3: High-Yield Gap</span>
-                <span class="text-[10px] bg-amber-500/10 px-1.5 py-0.5 rounded text-amber-600 font-mono">Low DFI / High NSDP</span>
-              </div>
-              <p class="text-[11px] text-[var(--muted-foreground)] leading-tight mb-2">
-                Substantial wealth but lagging digital/formal finance penetration.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-1" id="quadrant-q3-chips">
-              <!-- Sikkim, Mizoram, Gujarat, DNHDD -->
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Archetype Case Study Cards (5 cols) -->
-      <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm space-y-3">
-        <h2 class="text-base font-bold text-[var(--foreground)]">Strategic Archetype Deep-Dives</h2>
-        
-        <div class="space-y-2.5">
-          <!-- Archetype 1: Tamil Nadu / Kerala -->
-          <div class="p-3 rounded-xl bg-[var(--sidebar)] border border-[var(--border)] hover:border-blue-500/40 transition cursor-pointer" onclick="selectStateByName('Tamil Nadu')">
-            <div class="flex justify-between items-center text-xs">
-              <span class="font-bold text-emerald-500">1. Saturated Credit Engine (TN / KL)</span>
-              <span class="font-mono font-semibold">DFI: 84.7 | Rank #3</span>
-            </div>
-            <p class="text-[11px] text-[var(--muted-foreground)] mt-1">
-              Driven by CD Ratio of 108.4% and dense SHG bank linkage. Key strategy: cross-sell insurance, micro-SIPs, and formal SME factoring.
-            </p>
-          </div>
-
-          <!-- Archetype 2: Uttar Pradesh / Bihar -->
-          <div class="p-3 rounded-xl bg-[var(--sidebar)] border border-[var(--border)] hover:border-blue-500/40 transition cursor-pointer" onclick="selectStateByName('Uttar Pradesh')">
-            <div class="flex justify-between items-center text-xs">
-              <span class="font-bold text-rose-500">2. Massive Scale Conversion (UP / BR)</span>
-              <span class="font-mono font-semibold">DFI: 23.4 | Rank #29</span>
-            </div>
-            <p class="text-[11px] text-[var(--muted-foreground)] mt-1">
-              Jan Dhan accounts exist (81.4%), but digital usage is just ~32% and credit is ~25%. Priority: UPI 123Pay voice payments, BC agent liquidity float.
-            </p>
-          </div>
-
-          <!-- Archetype 3: Gujarat -->
-          <div class="p-3 rounded-xl bg-[var(--sidebar)] border border-[var(--border)] hover:border-blue-500/40 transition cursor-pointer" onclick="selectStateByName('Gujarat')">
-            <div class="flex justify-between items-center text-xs">
-              <span class="font-bold text-amber-500">3. Commercial Disparity (Gujarat)</span>
-              <span class="font-mono font-semibold">DFI: 55.1 | Rank #15</span>
-            </div>
-            <p class="text-[11px] text-[var(--muted-foreground)] mt-1">
-              High NSDP (₹2.76L) but moderate DFI due to strong informal cash trade in MSME hubs. Strategy: QR soundboxes, digital GST invoice discounting.
-            </p>
-          </div>
-
-          <!-- Archetype 4: North-East Frontier -->
-          <div class="p-3 rounded-xl bg-[var(--sidebar)] border border-[var(--border)] hover:border-blue-500/40 transition cursor-pointer" onclick="selectStateByName('Assam')">
-            <div class="flex justify-between items-center text-xs">
-              <span class="font-bold text-purple-500">4. Last-Mile Geographic Frontier (NE)</span>
-              <span class="font-mono font-semibold">DFI: 22.8 | Rank #30</span>
-            </div>
-            <p class="text-[11px] text-[var(--muted-foreground)] mt-1">
-              Topographical friction, low branch density (~47/100k). Strategy: Micro-ATM roaming BCs, satellite broadband, NGO self-help digitization.
-            </p>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
   </div>
 
-  <script>
-    let stateData = [];
-    let currentModel = 'model_a';
-    let currentRegion = 'ALL';
-    let selectedStateCode = 'TN';
+  <!-- Main grid -->
+  <div class="main-grid">
+    <div class="panel">
+      <h2>State Geographic &amp; Regional Cartogram</h2>
+      <p class="desc">Click any file card to inspect its dimension breakdown and expansion potential.</p>
+      <div class="legend">
+        <span><span class="swatch" style="background:var(--marigold);"></span>Frontrunner</span>
+        <span><span class="swatch" style="background:var(--indigo);"></span>Achiever</span>
+        <span><span class="swatch" style="background:var(--sage);"></span>Performer</span>
+        <span><span class="swatch" style="background:var(--sealwax);"></span>Aspirant</span>
+      </div>
+      <div class="regions">
+        <div class="region-filter active" onclick="filterRegion('ALL')">All Regions</div>
+        <div class="region-filter" onclick="filterRegion('South')">South</div>
+        <div class="region-filter" onclick="filterRegion('North')">North</div>
+        <div class="region-filter" onclick="filterRegion('West')">West</div>
+        <div class="region-filter" onclick="filterRegion('East')">East</div>
+        <div class="region-filter" onclick="filterRegion('Central')">Central</div>
+        <div class="region-filter" onclick="filterRegion('North-East')">North-East</div>
+        <div class="region-filter" onclick="filterRegion('UT')">UTs</div>
+      </div>
+      <div id="state-grid"></div>
+    </div>
 
-    const recommendations = {
-      'TN': 'Matured market with high credit velocity. Deploy advanced wealth-tech, merchant credit scoring, and MSME supply chain financing.',
-      'KL': 'Highest banking literacy (~49%) and saturation. Prime target for pension-tech, digital NRI remittances, and personalized health micro-insurance.',
-      'UP': 'Top strategic priority for fintech scale. Deploy sachet loans, voice-assisted UPI (123Pay), and incentivize micro-merchant QR onboarding.',
-      'BR': 'Deepest inclusion frontier. Priority for impact NGOs & microfinance to build BC liquidity networks, financial literacy camps, and SHG credit linkage.',
-      'GJ': 'Commercial paradox: high economic output with persistent informal trade. Deploy merchant POS soundboxes, invoice financing, and GST-linked working capital.',
-      'MH': 'Dual economy: highly digitized Mumbai-Pune corridor vs agrarian Vidarbha/Marathwada. Deploy agri-fintech and warehouse receipt financing.',
-      'KA': 'Tech-enabled ecosystem. Scale digital co-lending with regional rural banks and expand Tier-2/3 merchant QR penetration.',
-      'TS': 'High digital velocity and active fintech adoption. Expand micro-credit line on UPI and automated micro-savings.',
-      'AS': 'Gateway to North-East. Partner with tea garden management and state rural livelihood mission for digital wage and credit enablement.',
-      'OD': 'Emerging achiever. Leverage strong Mission Shakti SHG network for female BC agent empowerment and digital livelihood loans.'
-    };
+    <div class="panel" id="state-detail-panel">
+      <div class="case-head">
+        <div>
+          <span class="tier-stamp" id="detail-tier-badge">Tier 1: Frontrunner</span>
+          <h3 id="detail-state-name">Tamil Nadu</h3>
+          <div class="region-line" id="detail-region">South Region &middot; NSDP per capita &#8377;2,75,691</div>
+        </div>
+        <div class="rank-box">
+          <div class="lbl">DFI Rank</div>
+          <div class="num" id="detail-rank">#3</div>
+          <div class="scoreval" id="detail-score">Score: 84.70</div>
+        </div>
+      </div>
 
-    async function loadData() {
-      // Inlined updated calibrated dataset
-      stateData = [
-        {"state_name":"Delhi","state_code":"DL","region":"UT","bank_account_pct":96.8,"branch_bc_density":118,"digital_payment_pct":77,"credit_deposit_ratio":92.4,"formal_credit_penetration":54,"wireless_broadband_density":176.5,"financial_literacy_pct":47,"nsdp_per_capita_inr":444768,"access_score":86.82,"usage_score":89.28,"infra_score":95.83,"dfi_index":89.70,"model_b_score":90.64,"model_c_score":88.11,"model_d_score":87.43,"tier":"Tier 1: Frontrunners","quadrant":"Q1: Maturing Leaders (High DFI, High Income)"},
-        {"state_name":"Chandigarh","state_code":"CH","region":"UT","bank_account_pct":97.2,"branch_bc_density":129,"digital_payment_pct":72,"credit_deposit_ratio":98.6,"formal_credit_penetration":51,"wireless_broadband_density":168.4,"financial_literacy_pct":44,"nsdp_per_capita_inr":395000,"access_score":92.20,"usage_score":85.90,"infra_score":89.36,"dfi_index":88.80,"model_b_score":89.15,"model_c_score":87.85,"model_d_score":87.74,"tier":"Tier 1: Frontrunners","quadrant":"Q1: Maturing Leaders (High DFI, High Income)"},
-        {"state_name":"Tamil Nadu","state_code":"TN","region":"South","bank_account_pct":96.4,"branch_bc_density":117,"digital_payment_pct":69,"credit_deposit_ratio":108.4,"formal_credit_penetration":61,"wireless_broadband_density":98.2,"financial_literacy_pct":43,"nsdp_per_capita_inr":275691,"access_score":85.61,"usage_score":94.61,"infra_score":60.84,"dfi_index":84.70,"model_b_score":80.35,"model_c_score":86.06,"model_d_score":83.36,"tier":"Tier 1: Frontrunners","quadrant":"Q1: Maturing Leaders (High DFI, High Income)"},
-        {"state_name":"Goa","state_code":"GA","region":"West","bank_account_pct":99.2,"branch_bc_density":139,"digital_payment_pct":75,"credit_deposit_ratio":48.2,"formal_credit_penetration":50,"wireless_broadband_density":162.1,"financial_literacy_pct":48,"nsdp_per_capita_inr":472070,"access_score":99.55,"usage_score":67.09,"infra_score":92.83,"dfi_index":83.61,"model_b_score":86.49,"model_c_score":78.73,"model_d_score":86.77,"tier":"Tier 1: Frontrunners","quadrant":"Q1: Maturing Leaders (High DFI, High Income)"},
-        {"state_name":"Kerala","state_code":"KL","region":"South","bank_account_pct":99.6,"branch_bc_density":135,"digital_payment_pct":68,"credit_deposit_ratio":68.4,"formal_credit_penetration":58,"wireless_broadband_density":104.2,"financial_literacy_pct":49,"nsdp_per_capita_inr":263901,"access_score":98.29,"usage_score":75.76,"infra_score":72.58,"dfi_index":82.99,"model_b_score":82.21,"model_c_score":80.63,"model_d_score":86.38,"tier":"Tier 1: Frontrunners","quadrant":"Q1: Maturing Leaders (High DFI, High Income)"},
-        {"state_name":"Telangana","state_code":"TS","region":"South","bank_account_pct":95.1,"branch_bc_density":95,"digital_payment_pct":71,"credit_deposit_ratio":102.5,"formal_credit_penetration":57,"wireless_broadband_density":96.8,"financial_literacy_pct":38,"nsdp_per_capita_inr":312398,"access_score":73.66,"usage_score":90.72,"infra_score":52.88,"dfi_index":77.18,"model_b_score":72.42,"model_c_score":78.74,"model_d_score":74.62,"tier":"Tier 1: Frontrunners","quadrant":"Q1: Maturing Leaders (High DFI, High Income)"},
-        {"state_name":"Puducherry","state_code":"PY","region":"UT","bank_account_pct":97.5,"branch_bc_density":112,"digital_payment_pct":64,"credit_deposit_ratio":74.5,"formal_credit_penetration":47,"wireless_broadband_density":118.6,"financial_literacy_pct":41,"nsdp_per_capita_inr":240000,"access_score":84.80,"usage_score":67.87,"infra_score":65.83,"dfi_index":73.39,"model_b_score":72.83,"model_c_score":70.85,"model_d_score":75.93,"tier":"Tier 2: Achievers","quadrant":"Q1: Maturing Leaders (High DFI, High Income)"},
-        {"state_name":"Andhra Pradesh","state_code":"AP","region":"South","bank_account_pct":94.2,"branch_bc_density":97,"digital_payment_pct":58,"credit_deposit_ratio":104.2,"formal_credit_penetration":57,"wireless_broadband_density":76.5,"financial_literacy_pct":34,"nsdp_per_capita_inr":219518,"access_score":73.31,"usage_score":82.68,"infra_score":38.83,"dfi_index":70.63,"model_b_score":64.94,"model_c_score":72.04,"model_d_score":69.23,"tier":"Tier 2: Achievers","quadrant":"Q1: Maturing Leaders (High DFI, High Income)"},
-        {"state_name":"Karnataka","state_code":"KA","region":"South","bank_account_pct":94.8,"branch_bc_density":92,"digital_payment_pct":67,"credit_deposit_ratio":84.2,"formal_credit_penetration":53,"wireless_broadband_density":89.4,"financial_literacy_pct":38,"nsdp_per_capita_inr":301644,"access_score":71.86,"usage_score":77.96,"infra_score":50.38,"dfi_index":70.31,"model_b_score":66.73,"model_c_score":71.22,"model_d_score":69.39,"tier":"Tier 2: Achievers","quadrant":"Q1: Maturing Leaders (High DFI, High Income)"},
-        {"state_name":"Maharashtra","state_code":"MH","region":"West","bank_account_pct":92.4,"branch_bc_density":84,"digital_payment_pct":65,"credit_deposit_ratio":96.8,"formal_credit_penetration":48,"wireless_broadband_density":92.5,"financial_literacy_pct":39,"nsdp_per_capita_inr":252389,"access_score":64.84,"usage_score":78.71,"infra_score":53.08,"dfi_index":68.73,"model_b_score":65.54,"model_c_score":70.81,"model_d_score":66.65,"tier":"Tier 2: Achievers","quadrant":"Q1: Maturing Leaders (High DFI, High Income)"},
-        {"state_name":"Punjab","state_code":"PB","region":"North","bank_account_pct":94.2,"branch_bc_density":108,"digital_payment_pct":59,"credit_deposit_ratio":66.8,"formal_credit_penetration":50,"wireless_broadband_density":96.4,"financial_literacy_pct":39,"nsdp_per_capita_inr":181180,"access_score":78.35,"usage_score":64.03,"infra_score":54.34,"dfi_index":67.10,"model_b_score":65.57,"model_c_score":64.95,"model_d_score":69.25,"tier":"Tier 2: Achievers","quadrant":"Q2: Digital Outperformers (High DFI, Moderate Income)"},
-        {"state_name":"Himachal Pradesh","state_code":"HP","region":"North","bank_account_pct":95.4,"branch_bc_density":124,"digital_payment_pct":54,"credit_deposit_ratio":49.6,"formal_credit_penetration":45,"wireless_broadband_density":98.6,"financial_literacy_pct":42,"nsdp_per_capita_inr":222227,"access_score":87.35,"usage_score":50.04,"infra_score":60.07,"dfi_index":65.11,"model_b_score":65.82,"model_c_score":59.51,"model_d_score":70.70,"tier":"Tier 2: Achievers","quadrant":"Q1: Maturing Leaders (High DFI, High Income)"},
-        {"state_name":"Haryana","state_code":"HR","region":"North","bank_account_pct":92.8,"branch_bc_density":86,"digital_payment_pct":57,"credit_deposit_ratio":76.8,"formal_credit_penetration":46,"wireless_broadband_density":94.8,"financial_literacy_pct":37,"nsdp_per_capita_inr":296685,"access_score":66.31,"usage_score":63.92,"infra_score":50.53,"dfi_index":62.08,"model_b_score":60.25,"model_c_score":61.72,"model_d_score":62.43,"tier":"Tier 2: Achievers","quadrant":"Q1: Maturing Leaders (High DFI, High Income)"},
-        {"state_name":"Uttarakhand","state_code":"UK","region":"North","bank_account_pct":93.6,"branch_bc_density":98,"digital_payment_pct":53,"credit_deposit_ratio":56.4,"formal_credit_penetration":41,"wireless_broadband_density":88.4,"financial_literacy_pct":37,"nsdp_per_capita_inr":233000,"access_score":72.93,"usage_score":49.67,"infra_score":48.39,"dfi_index":57.56,"model_b_score":57.00,"model_c_score":53.07,"model_d_score":61.05,"tier":"Tier 2: Achievers","quadrant":"Q1: Maturing Leaders (High DFI, High Income)"},
-        {"state_name":"Gujarat","state_code":"GJ","region":"West","bank_account_pct":90.2,"branch_bc_density":75,"digital_payment_pct":51,"credit_deposit_ratio":78.4,"formal_credit_penetration":43,"wireless_broadband_density":84.6,"financial_literacy_pct":35,"nsdp_per_capita_inr":276722,"access_score":57.65,"usage_score":58.11,"infra_score":43.68,"dfi_index":55.06,"model_b_score":53.15,"model_c_score":55.13,"model_d_score":54.99,"tier":"Tier 2: Achievers","quadrant":"Q1: Maturing Leaders (High DFI, High Income)"},
-        {"state_name":"Sikkim","state_code":"SK","region":"North-East","bank_account_pct":91.4,"branch_bc_density":94,"digital_payment_pct":49,"credit_deposit_ratio":49.2,"formal_credit_penetration":38,"wireless_broadband_density":94.2,"financial_literacy_pct":37,"nsdp_per_capita_inr":505000,"access_score":68.03,"usage_score":42.18,"infra_score":50.31,"dfi_index":52.86,"model_b_score":53.51,"model_c_score":48.98,"model_d_score":56.73,"tier":"Tier 2: Achievers","quadrant":"Q1: Maturing Leaders (High DFI, High Income)"},
-        {"state_name":"DNHDD","state_code":"DNHDD","region":"UT","bank_account_pct":91.8,"branch_bc_density":72,"digital_payment_pct":52,"credit_deposit_ratio":62.8,"formal_credit_penetration":37,"wireless_broadband_density":82.4,"financial_literacy_pct":32,"nsdp_per_capita_inr":310000,"access_score":58.51,"usage_score":48.78,"infra_score":37.89,"dfi_index":49.98,"model_b_score":48.39,"model_c_score":48.55,"model_d_score":51.46,"tier":"Tier 3: Performers","quadrant":"Q1: Maturing Leaders (High DFI, High Income)"},
-        {"state_name":"A&N Islands","state_code":"AN","region":"UT","bank_account_pct":96.5,"branch_bc_density":88,"digital_payment_pct":46,"credit_deposit_ratio":48.5,"formal_credit_penetration":34,"wireless_broadband_density":78.2,"financial_literacy_pct":32,"nsdp_per_capita_inr":245000,"access_score":72.41,"usage_score":37.28,"infra_score":36.85,"dfi_index":49.49,"model_b_score":48.85,"model_c_score":44.22,"model_d_score":54.76,"tier":"Tier 3: Performers","quadrant":"Q1: Maturing Leaders (High DFI, High Income)"},
-        {"state_name":"Jammu & Kashmir","state_code":"JK","region":"North","bank_account_pct":89.5,"branch_bc_density":79,"digital_payment_pct":41,"credit_deposit_ratio":63.5,"formal_credit_penetration":31,"wireless_broadband_density":72.4,"financial_literacy_pct":28,"nsdp_per_capita_inr":142000,"access_score":58.50,"usage_score":38.07,"infra_score":27.76,"dfi_index":43.16,"model_b_score":41.44,"model_c_score":39.09,"model_d_score":46.22,"tier":"Tier 3: Performers","quadrant":"Q4: Foundational Frontier (Low DFI, Low Income)"},
-        {"state_name":"Rajasthan","state_code":"RJ","region":"North","bank_account_pct":86.4,"branch_bc_density":58,"digital_payment_pct":42,"credit_deposit_ratio":79.4,"formal_credit_penetration":35,"wireless_broadband_density":72.6,"financial_literacy_pct":28,"nsdp_per_capita_inr":156149,"access_score":44.57,"usage_score":47.16,"infra_score":28.18,"dfi_index":42.46,"model_b_score":39.97,"model_c_score":42.85,"model_d_score":42.07,"tier":"Tier 3: Performers","quadrant":"Q4: Foundational Frontier (Low DFI, Low Income)"},
-        {"state_name":"Lakshadweep","state_code":"LD","region":"UT","bank_account_pct":95.8,"branch_bc_density":74,"digital_payment_pct":43,"credit_deposit_ratio":36.4,"formal_credit_penetration":30,"wireless_broadband_density":71.2,"financial_literacy_pct":33,"nsdp_per_capita_inr":185000,"access_score":65.02,"usage_score":27.42,"infra_score":35.53,"dfi_index":42.20,"model_b_score":42.66,"model_c_score":36.57,"model_d_score":47.84,"tier":"Tier 3: Performers","quadrant":"Q4: Foundational Frontier (Low DFI, Low Income)"},
-        {"state_name":"West Bengal","state_code":"WB","region":"East","bank_account_pct":88.4,"branch_bc_density":53,"digital_payment_pct":40,"credit_deposit_ratio":64.2,"formal_credit_penetration":32,"wireless_broadband_density":66.8,"financial_literacy_pct":29,"nsdp_per_capita_inr":141373,"access_score":45.06,"usage_score":38.30,"infra_score":27.20,"dfi_index":38.45,"model_b_score":36.85,"model_c_score":37.43,"model_d_score":39.46,"tier":"Tier 3: Performers","quadrant":"Q4: Foundational Frontier (Low DFI, Low Income)"},
-        {"state_name":"Ladakh","state_code":"LA","region":"UT","bank_account_pct":88.2,"branch_bc_density":69,"digital_payment_pct":38,"credit_deposit_ratio":44.2,"formal_credit_penetration":28,"wireless_broadband_density":64.8,"financial_literacy_pct":26,"nsdp_per_capita_inr":158000,"access_score":52.11,"usage_score":26.15,"infra_score":21.99,"dfi_index":34.40,"model_b_score":33.42,"model_c_score":28.51,"model_d_score":38.30,"tier":"Tier 3: Performers","quadrant":"Q4: Foundational Frontier (Low DFI, Low Income)"},
-        {"state_name":"Mizoram","state_code":"MZ","region":"North-East","bank_account_pct":85.4,"branch_bc_density":58,"digital_payment_pct":39,"credit_deposit_ratio":46.8,"formal_credit_penetration":27,"wireless_broadband_density":68.4,"financial_literacy_pct":31,"nsdp_per_capita_inr":220000,"access_score":43.17,"usage_score":27.38,"infra_score":31.25,"dfi_index":33.68,"model_b_score":33.93,"model_c_score":29.31,"model_d_score":36.05,"tier":"Tier 3: Performers","quadrant":"Q3: High-Yield Opportunity / Lagging Giants (Low DFI, High Income)"},
-        {"state_name":"Odisha","state_code":"OD","region":"East","bank_account_pct":86.2,"branch_bc_density":49,"digital_payment_pct":34,"credit_deposit_ratio":54.8,"formal_credit_penetration":30,"wireless_broadband_density":61.4,"financial_literacy_pct":25,"nsdp_per_capita_inr":150676,"access_score":40.16,"usage_score":28.78,"infra_score":19.14,"dfi_index":30.83,"model_b_score":29.36,"model_c_score":29.13,"model_d_score":32.54,"tier":"Tier 3: Performers","quadrant":"Q4: Foundational Frontier (Low DFI, Low Income)"},
-        {"state_name":"Chhattisgarh","state_code":"CT","region":"Central","bank_account_pct":84.6,"branch_bc_density":52,"digital_payment_pct":33,"credit_deposit_ratio":61.4,"formal_credit_penetration":27,"wireless_broadband_density":58.4,"financial_literacy_pct":24,"nsdp_per_capita_inr":133897,"access_score":39.30,"usage_score":28.59,"infra_score":15.93,"dfi_index":29.81,"model_b_score":27.94,"model_c_score":28.20,"model_d_score":31.41,"tier":"Tier 4: Aspirants","quadrant":"Q4: Foundational Frontier (Low DFI, Low Income)"},
-        {"state_name":"Madhya Pradesh","state_code":"MP","region":"Central","bank_account_pct":82.1,"branch_bc_density":45,"digital_payment_pct":33,"credit_deposit_ratio":69.5,"formal_credit_penetration":28,"wireless_broadband_density":57.2,"financial_literacy_pct":24,"nsdp_per_capita_inr":140583,"access_score":32.61,"usage_score":33.07,"infra_score":15.82,"dfi_index":29.46,"model_b_score":27.17,"model_c_score":29.53,"model_d_score":29.39,"tier":"Tier 4: Aspirants","quadrant":"Q4: Foundational Frontier (Low DFI, Low Income)"},
-        {"state_name":"Tripura","state_code":"TR","region":"North-East","bank_account_pct":84.2,"branch_bc_density":55,"digital_payment_pct":31,"credit_deposit_ratio":49.8,"formal_credit_penetration":25,"wireless_broadband_density":59.4,"financial_literacy_pct":26,"nsdp_per_capita_inr":155000,"access_score":40.11,"usage_score":21.28,"infra_score":19.64,"dfi_index":27.54,"model_b_score":27.01,"model_c_score":22.72,"model_d_score":30.37,"tier":"Tier 4: Aspirants","quadrant":"Q4: Foundational Frontier (Low DFI, Low Income)"},
-        {"state_name":"Uttar Pradesh","state_code":"UP","region":"North","bank_account_pct":81.4,"branch_bc_density":39,"digital_payment_pct":32,"credit_deposit_ratio":54.2,"formal_credit_penetration":25,"wireless_broadband_density":56.8,"financial_literacy_pct":22,"nsdp_per_capita_inr":83636,"access_score":28.87,"usage_score":23.86,"infra_score":12.60,"dfi_index":23.36,"model_b_score":21.78,"model_c_score":22.61,"model_d_score":24.11,"tier":"Tier 4: Aspirants","quadrant":"Q4: Foundational Frontier (Low DFI, Low Income)"},
-        {"state_name":"Assam","state_code":"AS","region":"North-East","bank_account_pct":82.5,"branch_bc_density":47,"digital_payment_pct":28,"credit_deposit_ratio":56.2,"formal_credit_penetration":22,"wireless_broadband_density":51.8,"financial_literacy_pct":21,"nsdp_per_capita_inr":118500,"access_score":34.07,"usage_score":20.21,"infra_score":9.00,"dfi_index":22.82,"model_b_score":21.09,"model_c_score":20.74,"model_d_score":24.90,"tier":"Tier 4: Aspirants","quadrant":"Q4: Foundational Frontier (Low DFI, Low Income)"},
-        {"state_name":"Manipur","state_code":"MN","region":"North-East","bank_account_pct":74.6,"branch_bc_density":39,"digital_payment_pct":25,"credit_deposit_ratio":48.2,"formal_credit_penetration":19,"wireless_broadband_density":54.6,"financial_literacy_pct":23,"nsdp_per_capita_inr":98500,"access_score":19.38,"usage_score":13.06,"infra_score":13.04,"dfi_index":15.27,"model_b_score":15.16,"model_c_score":14.32,"model_d_score":16.22,"tier":"Tier 4: Aspirants","quadrant":"Q4: Foundational Frontier (Low DFI, Low Income)"},
-        {"state_name":"Arunachal Pradesh","state_code":"AR","region":"North-East","bank_account_pct":78.4,"branch_bc_density":43,"digital_payment_pct":27,"credit_deposit_ratio":34.8,"formal_credit_penetration":18,"wireless_broadband_density":56.2,"financial_literacy_pct":20,"nsdp_per_capita_inr":198000,"access_score":26.54,"usage_score":8.44,"infra_score":8.35,"dfi_index":14.75,"model_b_score":14.44,"model_c_score":12.04,"model_d_score":17.47,"tier":"Tier 4: Aspirants","quadrant":"Q4: Foundational Frontier (Low DFI, Low Income)"},
-        {"state_name":"Jharkhand","state_code":"JH","region":"East","bank_account_pct":79.2,"branch_bc_density":34,"digital_payment_pct":25,"credit_deposit_ratio":42.8,"formal_credit_penetration":19,"wireless_broadband_density":49.8,"financial_literacy_pct":19,"nsdp_per_capita_inr":86060,"access_score":23.51,"usage_score":10.49,"infra_score":5.48,"dfi_index":14.04,"model_b_score":13.16,"model_c_score":12.09,"model_d_score":16.00,"tier":"Tier 4: Aspirants","quadrant":"Q4: Foundational Frontier (Low DFI, Low Income)"},
-        {"state_name":"Meghalaya","state_code":"ML","region":"North-East","bank_account_pct":75.2,"branch_bc_density":36,"digital_payment_pct":22,"credit_deposit_ratio":39.5,"formal_credit_penetration":17,"wireless_broadband_density":53.2,"financial_literacy_pct":22,"nsdp_per_capita_inr":98838,"access_score":18.85,"usage_score":6.27,"infra_score":10.29,"dfi_index":11.48,"model_b_score":11.80,"model_c_score":9.59,"model_d_score":13.36,"tier":"Tier 4: Aspirants","quadrant":"Q4: Foundational Frontier (Low DFI, Low Income)"},
-        {"state_name":"Bihar","state_code":"BR","region":"East","bank_account_pct":76.8,"branch_bc_density":29,"digital_payment_pct":22,"credit_deposit_ratio":48.2,"formal_credit_penetration":15,"wireless_broadband_density":43.2,"financial_literacy_pct":18,"nsdp_per_capita_inr":54111,"access_score":17.87,"usage_score":8.28,"infra_score":1.34,"dfi_index":10.15,"model_b_score":9.16,"model_c_score":8.81,"model_d_score":11.69,"tier":"Tier 4: Aspirants","quadrant":"Q4: Foundational Frontier (Low DFI, Low Income)"},
-        {"state_name":"Nagaland","state_code":"NL","region":"North-East","bank_account_pct":63.8,"branch_bc_density":31,"digital_payment_pct":19,"credit_deposit_ratio":34.2,"formal_credit_penetration":15,"wireless_broadband_density":46.8,"financial_literacy_pct":17,"nsdp_per_capita_inr":135000,"access_score":0.63,"usage_score":0.00,"infra_score":1.87,"dfi_index":0.59,"model_b_score":0.83,"model_c_score":0.50,"model_d_score":0.69,"tier":"Tier 4: Aspirants","quadrant":"Q4: Foundational Frontier (Low DFI, Low Income)"}
-      ];
+      <div class="ledger-bars">
+        <div class="ledger-row">
+          <div class="top"><span><span class="dot" style="background:var(--indigo);"></span>Usage sub-index (45% wt)</span><span class="val" id="bar-val-usage" style="color:var(--indigo);">94.6 / 100</span></div>
+          <div class="ledger-track"><div class="ledger-fill" id="bar-usage" style="width:94.6%;background:var(--indigo);"></div></div>
+        </div>
+        <div class="ledger-row">
+          <div class="top"><span><span class="dot" style="background:var(--marigold);"></span>Access sub-index (35% wt)</span><span class="val" id="bar-val-access" style="color:var(--marigold);">85.6 / 100</span></div>
+          <div class="ledger-track"><div class="ledger-fill" id="bar-access" style="width:85.6%;background:var(--marigold);"></div></div>
+        </div>
+        <div class="ledger-row">
+          <div class="top"><span><span class="dot" style="background:var(--sage);"></span>Infrastructure &amp; quality (20% wt)</span><span class="val" id="bar-val-infra" style="color:var(--sage);">60.8 / 100</span></div>
+          <div class="ledger-track"><div class="ledger-fill" id="bar-infra" style="width:60.8%;background:var(--sage);"></div></div>
+        </div>
+      </div>
 
-      renderAll();
-    }
+      <div class="metrics">
+        <div class="metric"><span class="label">Bank acct ownership<span class="tag tag-direct">direct</span></span><div class="val" id="metric-acct">96.4%</div></div>
+        <div class="metric"><span class="label">Digital pay adoption<span class="tag tag-proxy">proxy</span></span><div class="val val-proxy" id="metric-pay">~69%</div></div>
+        <div class="metric"><span class="label">Credit-to-deposit ratio<span class="tag tag-direct">direct</span></span><div class="val" id="metric-cd">108.4%</div></div>
+        <div class="metric"><span class="label">NSDP per capita<span class="tag tag-direct">direct</span></span><div class="val" id="metric-nsdp">&#8377;2,75,691</div></div>
+      </div>
 
-    function getScoreKey() {
-      if (currentModel === 'model_b') return 'model_b_score';
-      if (currentModel === 'model_c') return 'model_c_score';
-      if (currentModel === 'model_d') return 'model_d_score';
-      return 'dfi_index';
-    }
+      <div class="memo">
+        <div class="tag-line">Strategic playbook recommendation</div>
+        <p id="detail-recommendation">Matured market with high credit velocity. Deploy advanced wealth-tech, merchant credit scoring, and MSME supply chain financing.</p>
+      </div>
+    </div>
+  </div>
 
-    function setModel(modelKey) {
-      currentModel = modelKey;
-      ['model_a', 'model_b', 'model_c', 'model_d'].forEach(k => {
-        const btn = document.getElementById(`btn-${k}`);
-        if (k === modelKey) {
-          btn.className = 'px-2.5 py-1.5 rounded-lg bg-blue-600 text-white shadow-sm transition';
-        } else {
-          btn.className = 'px-2.5 py-1.5 rounded-lg bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] hover:bg-black/5 dark:hover:bg-white/5 transition';
-        }
-      });
+  <!-- Bottom grid -->
+  <div class="bottom-grid">
+    <div class="panel">
+      <h2>Economic Prosperity vs. Digital Inclusion Matrix</h2>
+      <p class="desc">Mapping NSDP per capita against DFI Index score across a four-quadrant taxonomy.</p>
+      <div class="quad-grid">
+        <div class="quad-cell q2">
+          <div class="qhead"><span class="qname" style="color:var(--sage);">Q2 &middot; Outperformers</span><span class="qcoord">High DFI / Med NSDP</span></div>
+          <p class="qdesc">High institutional adoption outpacing the state income baseline.</p>
+          <div class="chip-row" id="quadrant-q2-chips"></div>
+        </div>
+        <div class="quad-cell q1">
+          <div class="qhead"><span class="qname" style="color:var(--indigo);">Q1 &middot; Maturing Leaders</span><span class="qcoord">High DFI / High NSDP</span></div>
+          <p class="qdesc">Saturated digital payments and high credit monetisation.</p>
+          <div class="chip-row" id="quadrant-q1-chips"></div>
+        </div>
+        <div class="quad-cell q4">
+          <div class="qhead"><span class="qname" style="color:var(--sealwax);">Q4 &middot; Foundational Frontier</span><span class="qcoord">Low DFI / Low NSDP</span></div>
+          <p class="qdesc">Massive population scale with severe usage bottlenecks.</p>
+          <div class="chip-row" id="quadrant-q4-chips"></div>
+        </div>
+        <div class="quad-cell q3">
+          <div class="qhead"><span class="qname" style="color:var(--marigold);">Q3 &middot; High-Yield Gap</span><span class="qcoord">Low DFI / High NSDP</span></div>
+          <p class="qdesc">Substantial wealth but lagging digital and formal-finance penetration.</p>
+          <div class="chip-row" id="quadrant-q3-chips"></div>
+        </div>
+      </div>
+    </div>
 
-      const spearmanMap = { 'model_a': '1.0000', 'model_b': '0.9938', 'model_c': '0.9959', 'model_d': '0.9936' };
-      document.getElementById('model-spearman').innerText = spearmanMap[modelKey];
-      renderAll();
-    }
+    <div class="panel">
+      <h2>Strategic Archetype Deep-Dives</h2>
+      <p class="desc">Four case dispatches illustrating the structural patterns behind the index.</p>
+      <div class="dispatches">
+        <div class="dispatch" onclick="selectStateByName('Tamil Nadu')">
+          <div class="drow"><span class="dlabel">Exhibit A &middot; Saturated Credit Engine</span><span class="dscore">DFI 84.7 &middot; Rank #3</span></div>
+          <div class="dtitle">Tamil Nadu &amp; Kerala</div>
+          <p>Driven by a 108.4% CD ratio and dense SHG bank linkage. Strategy: cross-sell insurance, micro-SIPs, and formal SME factoring.</p>
+        </div>
+        <div class="dispatch" onclick="selectStateByName('Uttar Pradesh')">
+          <div class="drow"><span class="dlabel">Exhibit B &middot; Massive Scale Conversion</span><span class="dscore">DFI 23.4 &middot; Rank #29</span></div>
+          <div class="dtitle">Uttar Pradesh &amp; Bihar</div>
+          <p>Jan Dhan accounts exist (81.4%), but digital usage sits near ~32% and credit near ~25%. Priority: UPI 123Pay voice payments, BC agent liquidity float.</p>
+        </div>
+        <div class="dispatch" onclick="selectStateByName('Gujarat')">
+          <div class="drow"><span class="dlabel">Exhibit C &middot; Commercial Disparity</span><span class="dscore">DFI 55.1 &middot; Rank #15</span></div>
+          <div class="dtitle">Gujarat</div>
+          <p>High NSDP (&#8377;2.76L) but moderate DFI due to strong informal cash trade in MSME hubs. Strategy: QR soundboxes, digital GST invoice discounting.</p>
+        </div>
+        <div class="dispatch" onclick="selectStateByName('Assam')">
+          <div class="drow"><span class="dlabel">Exhibit D &middot; Last-Mile Geographic Frontier</span><span class="dscore">DFI 22.8 &middot; Rank #30</span></div>
+          <div class="dtitle">North-East</div>
+          <p>Topographical friction and low branch density (~47/100k). Strategy: micro-ATM roaming BCs, satellite broadband, NGO self-help digitization.</p>
+        </div>
+      </div>
+    </div>
+  </div>
 
-    function filterRegion(reg) {
-      currentRegion = reg;
-      document.querySelectorAll('.region-filter').forEach(btn => {
-        if ((reg === 'ALL' && btn.innerText === 'All Regions') || btn.innerText === reg || (reg === 'UT' && btn.innerText === 'UTs')) {
-          btn.className = 'region-filter px-2.5 py-1 rounded-md bg-blue-600 text-white font-medium';
-        } else {
-          btn.className = 'region-filter px-2.5 py-1 rounded-md bg-[var(--sidebar)] border border-[var(--border)] text-[var(--foreground)] hover:bg-black/5 dark:hover:bg-white/5';
-        }
-      });
-      renderGrid();
-    }
+</div>
 
-    function getTierColor(score) {
-      if (score >= 75) return { bg: 'bg-emerald-500/10', border: 'border-emerald-500/30', text: 'text-emerald-500', dot: 'bg-emerald-500', name: 'Tier 1: Frontrunner' };
-      if (score >= 50) return { bg: 'bg-blue-500/10', border: 'border-blue-500/30', text: 'text-blue-500', dot: 'bg-blue-500', name: 'Tier 2: Achiever' };
-      if (score >= 30) return { bg: 'bg-amber-500/10', border: 'border-amber-500/30', text: 'text-amber-500', dot: 'bg-amber-500', name: 'Tier 3: Performer' };
-      return { bg: 'bg-rose-500/10', border: 'border-rose-500/30', text: 'text-rose-500', dot: 'bg-rose-500', name: 'Tier 4: Aspirant' };
-    }
+<script>
+  let stateData = [];
+  let currentModel = 'model_a';
+  let currentRegion = 'ALL';
+  let selectedStateCode = 'TN';
 
-    function renderGrid() {
-      const grid = document.getElementById('state-grid');
-      grid.innerHTML = '';
-      const scoreKey = getScoreKey();
-      
-      const sorted = [...stateData].sort((a, b) => b[scoreKey] - a[scoreKey]);
-      const filtered = sorted.filter(s => currentRegion === 'ALL' || s.region === currentRegion);
+  const recommendations = {
+    'TN': 'Matured market with high credit velocity. Deploy advanced wealth-tech, merchant credit scoring, and MSME supply chain financing.',
+    'KL': 'Highest banking literacy (~49%) and saturation. Prime target for pension-tech, digital NRI remittances, and personalized health micro-insurance.',
+    'UP': 'Top strategic priority for fintech scale. Deploy sachet loans, voice-assisted UPI (123Pay), and incentivize micro-merchant QR onboarding.',
+    'BR': 'Deepest inclusion frontier. Priority for impact NGOs & microfinance to build BC liquidity networks, financial literacy camps, and SHG credit linkage.',
+    'GJ': 'Commercial paradox: high economic output with persistent informal trade. Deploy merchant POS soundboxes, invoice financing, and GST-linked working capital.',
+    'MH': 'Dual economy: highly digitized Mumbai-Pune corridor vs agrarian Vidarbha/Marathwada. Deploy agri-fintech and warehouse receipt financing.',
+    'KA': 'Tech-enabled ecosystem. Scale digital co-lending with regional rural banks and expand Tier-2/3 merchant QR penetration.',
+    'TS': 'High digital velocity and active fintech adoption. Expand micro-credit line on UPI and automated micro-savings.',
+    'AS': 'Gateway to North-East. Partner with tea garden management and state rural livelihood mission for digital wage and credit enablement.',
+    'OD': 'Emerging achiever. Leverage strong Mission Shakti SHG network for female BC agent empowerment and digital livelihood loans.'
+  };
 
-      filtered.forEach((s, idx) => {
-        const score = s[scoreKey];
-        const tier = getTierColor(score);
-        const isSelected = s.state_code === selectedStateCode;
+  async function loadData() {
+    stateData = [
+      {"state_name":"Delhi","state_code":"DL","region":"UT","bank_account_pct":96.8,"branch_bc_density":118,"digital_payment_pct":77,"credit_deposit_ratio":92.4,"formal_credit_penetration":54,"wireless_broadband_density":176.5,"financial_literacy_pct":47,"nsdp_per_capita_inr":444768,"access_score":86.82,"usage_score":89.28,"infra_score":95.83,"dfi_index":89.70,"model_b_score":90.64,"model_c_score":88.11,"model_d_score":87.43,"tier":"Tier 1: Frontrunners","quadrant":"Q1: Maturing Leaders (High DFI, High Income)"},
+      {"state_name":"Chandigarh","state_code":"CH","region":"UT","bank_account_pct":97.2,"branch_bc_density":129,"digital_payment_pct":72,"credit_deposit_ratio":98.6,"formal_credit_penetration":51,"wireless_broadband_density":168.4,"financial_literacy_pct":44,"nsdp_per_capita_inr":395000,"access_score":92.20,"usage_score":85.90,"infra_score":89.36,"dfi_index":88.80,"model_b_score":89.15,"model_c_score":87.85,"model_d_score":87.74,"tier":"Tier 1: Frontrunners","quadrant":"Q1: Maturing Leaders (High DFI, High Income)"},
+      {"state_name":"Tamil Nadu","state_code":"TN","region":"South","bank_account_pct":96.4,"branch_bc_density":117,"digital_payment_pct":69,"credit_deposit_ratio":108.4,"formal_credit_penetration":61,"wireless_broadband_density":98.2,"financial_literacy_pct":43,"nsdp_per_capita_inr":275691,"access_score":85.61,"usage_score":94.61,"infra_score":60.84,"dfi_index":84.70,"model_b_score":80.35,"model_c_score":86.06,"model_d_score":83.36,"tier":"Tier 1: Frontrunners","quadrant":"Q1: Maturing Leaders (High DFI, High Income)"},
+      {"state_name":"Goa","state_code":"GA","region":"West","bank_account_pct":99.2,"branch_bc_density":139,"digital_payment_pct":75,"credit_deposit_ratio":48.2,"formal_credit_penetration":50,"wireless_broadband_density":162.1,"financial_literacy_pct":48,"nsdp_per_capita_inr":472070,"access_score":99.55,"usage_score":67.09,"infra_score":92.83,"dfi_index":83.61,"model_b_score":86.49,"model_c_score":78.73,"model_d_score":86.77,"tier":"Tier 1: Frontrunners","quadrant":"Q1: Maturing Leaders (High DFI, High Income)"},
+      {"state_name":"Kerala","state_code":"KL","region":"South","bank_account_pct":99.6,"branch_bc_density":135,"digital_payment_pct":68,"credit_deposit_ratio":68.4,"formal_credit_penetration":58,"wireless_broadband_density":104.2,"financial_literacy_pct":49,"nsdp_per_capita_inr":263901,"access_score":98.29,"usage_score":75.76,"infra_score":72.58,"dfi_index":82.99,"model_b_score":82.21,"model_c_score":80.63,"model_d_score":86.38,"tier":"Tier 1: Frontrunners","quadrant":"Q1: Maturing Leaders (High DFI, High Income)"},
+      {"state_name":"Telangana","state_code":"TS","region":"South","bank_account_pct":95.1,"branch_bc_density":95,"digital_payment_pct":71,"credit_deposit_ratio":102.5,"formal_credit_penetration":57,"wireless_broadband_density":96.8,"financial_literacy_pct":38,"nsdp_per_capita_inr":312398,"access_score":73.66,"usage_score":90.72,"infra_score":52.88,"dfi_index":77.18,"model_b_score":72.42,"model_c_score":78.74,"model_d_score":74.62,"tier":"Tier 1: Frontrunners","quadrant":"Q1: Maturing Leaders (High DFI, High Income)"},
+      {"state_name":"Puducherry","state_code":"PY","region":"UT","bank_account_pct":97.5,"branch_bc_density":112,"digital_payment_pct":64,"credit_deposit_ratio":74.5,"formal_credit_penetration":47,"wireless_broadband_density":118.6,"financial_literacy_pct":41,"nsdp_per_capita_inr":240000,"access_score":84.80,"usage_score":67.87,"infra_score":65.83,"dfi_index":73.39,"model_b_score":72.83,"model_c_score":70.85,"model_d_score":75.93,"tier":"Tier 2: Achievers","quadrant":"Q1: Maturing Leaders (High DFI, High Income)"},
+      {"state_name":"Andhra Pradesh","state_code":"AP","region":"South","bank_account_pct":94.2,"branch_bc_density":97,"digital_payment_pct":58,"credit_deposit_ratio":104.2,"formal_credit_penetration":57,"wireless_broadband_density":76.5,"financial_literacy_pct":34,"nsdp_per_capita_inr":219518,"access_score":73.31,"usage_score":82.68,"infra_score":38.83,"dfi_index":70.63,"model_b_score":64.94,"model_c_score":72.04,"model_d_score":69.23,"tier":"Tier 2: Achievers","quadrant":"Q1: Maturing Leaders (High DFI, High Income)"},
+      {"state_name":"Karnataka","state_code":"KA","region":"South","bank_account_pct":94.8,"branch_bc_density":92,"digital_payment_pct":67,"credit_deposit_ratio":84.2,"formal_credit_penetration":53,"wireless_broadband_density":89.4,"financial_literacy_pct":38,"nsdp_per_capita_inr":301644,"access_score":71.86,"usage_score":77.96,"infra_score":50.38,"dfi_index":70.31,"model_b_score":66.73,"model_c_score":71.22,"model_d_score":69.39,"tier":"Tier 2: Achievers","quadrant":"Q1: Maturing Leaders (High DFI, High Income)"},
+      {"state_name":"Maharashtra","state_code":"MH","region":"West","bank_account_pct":92.4,"branch_bc_density":84,"digital_payment_pct":65,"credit_deposit_ratio":96.8,"formal_credit_penetration":48,"wireless_broadband_density":92.5,"financial_literacy_pct":39,"nsdp_per_capita_inr":252389,"access_score":64.84,"usage_score":78.71,"infra_score":53.08,"dfi_index":68.73,"model_b_score":65.54,"model_c_score":70.81,"model_d_score":66.65,"tier":"Tier 2: Achievers","quadrant":"Q1: Maturing Leaders (High DFI, High Income)"},
+      {"state_name":"Punjab","state_code":"PB","region":"North","bank_account_pct":94.2,"branch_bc_density":108,"digital_payment_pct":59,"credit_deposit_ratio":66.8,"formal_credit_penetration":50,"wireless_broadband_density":96.4,"financial_literacy_pct":39,"nsdp_per_capita_inr":181180,"access_score":78.35,"usage_score":64.03,"infra_score":54.34,"dfi_index":67.10,"model_b_score":65.57,"model_c_score":64.95,"model_d_score":69.25,"tier":"Tier 2: Achievers","quadrant":"Q2: Digital Outperformers (High DFI, Moderate Income)"},
+      {"state_name":"Himachal Pradesh","state_code":"HP","region":"North","bank_account_pct":95.4,"branch_bc_density":124,"digital_payment_pct":54,"credit_deposit_ratio":49.6,"formal_credit_penetration":45,"wireless_broadband_density":98.6,"financial_literacy_pct":42,"nsdp_per_capita_inr":222227,"access_score":87.35,"usage_score":50.04,"infra_score":60.07,"dfi_index":65.11,"model_b_score":65.82,"model_c_score":59.51,"model_d_score":70.70,"tier":"Tier 2: Achievers","quadrant":"Q1: Maturing Leaders (High DFI, High Income)"},
+      {"state_name":"Haryana","state_code":"HR","region":"North","bank_account_pct":92.8,"branch_bc_density":86,"digital_payment_pct":57,"credit_deposit_ratio":76.8,"formal_credit_penetration":46,"wireless_broadband_density":94.8,"financial_literacy_pct":37,"nsdp_per_capita_inr":296685,"access_score":66.31,"usage_score":63.92,"infra_score":50.53,"dfi_index":62.08,"model_b_score":60.25,"model_c_score":61.72,"model_d_score":62.43,"tier":"Tier 2: Achievers","quadrant":"Q1: Maturing Leaders (High DFI, High Income)"},
+      {"state_name":"Uttarakhand","state_code":"UK","region":"North","bank_account_pct":93.6,"branch_bc_density":98,"digital_payment_pct":53,"credit_deposit_ratio":56.4,"formal_credit_penetration":41,"wireless_broadband_density":88.4,"financial_literacy_pct":37,"nsdp_per_capita_inr":233000,"access_score":72.93,"usage_score":49.67,"infra_score":48.39,"dfi_index":57.56,"model_b_score":57.00,"model_c_score":53.07,"model_d_score":61.05,"tier":"Tier 2: Achievers","quadrant":"Q1: Maturing Leaders (High DFI, High Income)"},
+      {"state_name":"Gujarat","state_code":"GJ","region":"West","bank_account_pct":90.2,"branch_bc_density":75,"digital_payment_pct":51,"credit_deposit_ratio":78.4,"formal_credit_penetration":43,"wireless_broadband_density":84.6,"financial_literacy_pct":35,"nsdp_per_capita_inr":276722,"access_score":57.65,"usage_score":58.11,"infra_score":43.68,"dfi_index":55.06,"model_b_score":53.15,"model_c_score":55.13,"model_d_score":54.99,"tier":"Tier 2: Achievers","quadrant":"Q1: Maturing Leaders (High DFI, High Income)"},
+      {"state_name":"Sikkim","state_code":"SK","region":"North-East","bank_account_pct":91.4,"branch_bc_density":94,"digital_payment_pct":49,"credit_deposit_ratio":49.2,"formal_credit_penetration":38,"wireless_broadband_density":94.2,"financial_literacy_pct":37,"nsdp_per_capita_inr":505000,"access_score":68.03,"usage_score":42.18,"infra_score":50.31,"dfi_index":52.86,"model_b_score":53.51,"model_c_score":48.98,"model_d_score":56.73,"tier":"Tier 2: Achievers","quadrant":"Q1: Maturing Leaders (High DFI, High Income)"},
+      {"state_name":"DNHDD","state_code":"DNHDD","region":"UT","bank_account_pct":91.8,"branch_bc_density":72,"digital_payment_pct":52,"credit_deposit_ratio":62.8,"formal_credit_penetration":37,"wireless_broadband_density":82.4,"financial_literacy_pct":32,"nsdp_per_capita_inr":310000,"access_score":58.51,"usage_score":48.78,"infra_score":37.89,"dfi_index":49.98,"model_b_score":48.39,"model_c_score":48.55,"model_d_score":51.46,"tier":"Tier 3: Performers","quadrant":"Q1: Maturing Leaders (High DFI, High Income)"},
+      {"state_name":"A&N Islands","state_code":"AN","region":"UT","bank_account_pct":96.5,"branch_bc_density":88,"digital_payment_pct":46,"credit_deposit_ratio":48.5,"formal_credit_penetration":34,"wireless_broadband_density":78.2,"financial_literacy_pct":32,"nsdp_per_capita_inr":245000,"access_score":72.41,"usage_score":37.28,"infra_score":36.85,"dfi_index":49.49,"model_b_score":48.85,"model_c_score":44.22,"model_d_score":54.76,"tier":"Tier 3: Performers","quadrant":"Q1: Maturing Leaders (High DFI, High Income)"},
+      {"state_name":"Jammu & Kashmir","state_code":"JK","region":"North","bank_account_pct":89.5,"branch_bc_density":79,"digital_payment_pct":41,"credit_deposit_ratio":63.5,"formal_credit_penetration":31,"wireless_broadband_density":72.4,"financial_literacy_pct":28,"nsdp_per_capita_inr":142000,"access_score":58.50,"usage_score":38.07,"infra_score":27.76,"dfi_index":43.16,"model_b_score":41.44,"model_c_score":39.09,"model_d_score":46.22,"tier":"Tier 3: Performers","quadrant":"Q4: Foundational Frontier (Low DFI, Low Income)"},
+      {"state_name":"Rajasthan","state_code":"RJ","region":"North","bank_account_pct":86.4,"branch_bc_density":58,"digital_payment_pct":42,"credit_deposit_ratio":79.4,"formal_credit_penetration":35,"wireless_broadband_density":72.6,"financial_literacy_pct":28,"nsdp_per_capita_inr":156149,"access_score":44.57,"usage_score":47.16,"infra_score":28.18,"dfi_index":42.46,"model_b_score":39.97,"model_c_score":42.85,"model_d_score":42.07,"tier":"Tier 3: Performers","quadrant":"Q4: Foundational Frontier (Low DFI, Low Income)"},
+      {"state_name":"Lakshadweep","state_code":"LD","region":"UT","bank_account_pct":95.8,"branch_bc_density":74,"digital_payment_pct":43,"credit_deposit_ratio":36.4,"formal_credit_penetration":30,"wireless_broadband_density":71.2,"financial_literacy_pct":33,"nsdp_per_capita_inr":185000,"access_score":65.02,"usage_score":27.42,"infra_score":35.53,"dfi_index":42.20,"model_b_score":42.66,"model_c_score":36.57,"model_d_score":47.84,"tier":"Tier 3: Performers","quadrant":"Q4: Foundational Frontier (Low DFI, Low Income)"},
+      {"state_name":"West Bengal","state_code":"WB","region":"East","bank_account_pct":88.4,"branch_bc_density":53,"digital_payment_pct":40,"credit_deposit_ratio":64.2,"formal_credit_penetration":32,"wireless_broadband_density":66.8,"financial_literacy_pct":29,"nsdp_per_capita_inr":141373,"access_score":45.06,"usage_score":38.30,"infra_score":27.20,"dfi_index":38.45,"model_b_score":36.85,"model_c_score":37.43,"model_d_score":39.46,"tier":"Tier 3: Performers","quadrant":"Q4: Foundational Frontier (Low DFI, Low Income)"},
+      {"state_name":"Ladakh","state_code":"LA","region":"UT","bank_account_pct":88.2,"branch_bc_density":69,"digital_payment_pct":38,"credit_deposit_ratio":44.2,"formal_credit_penetration":28,"wireless_broadband_density":64.8,"financial_literacy_pct":26,"nsdp_per_capita_inr":158000,"access_score":52.11,"usage_score":26.15,"infra_score":21.99,"dfi_index":34.40,"model_b_score":33.42,"model_c_score":28.51,"model_d_score":38.30,"tier":"Tier 3: Performers","quadrant":"Q4: Foundational Frontier (Low DFI, Low Income)"},
+      {"state_name":"Mizoram","state_code":"MZ","region":"North-East","bank_account_pct":85.4,"branch_bc_density":58,"digital_payment_pct":39,"credit_deposit_ratio":46.8,"formal_credit_penetration":27,"wireless_broadband_density":68.4,"financial_literacy_pct":31,"nsdp_per_capita_inr":220000,"access_score":43.17,"usage_score":27.38,"infra_score":31.25,"dfi_index":33.68,"model_b_score":33.93,"model_c_score":29.31,"model_d_score":36.05,"tier":"Tier 3: Performers","quadrant":"Q3: High-Yield Opportunity / Lagging Giants (Low DFI, High Income)"},
+      {"state_name":"Odisha","state_code":"OD","region":"East","bank_account_pct":86.2,"branch_bc_density":49,"digital_payment_pct":34,"credit_deposit_ratio":54.8,"formal_credit_penetration":30,"wireless_broadband_density":61.4,"financial_literacy_pct":25,"nsdp_per_capita_inr":150676,"access_score":40.16,"usage_score":28.78,"infra_score":19.14,"dfi_index":30.83,"model_b_score":29.36,"model_c_score":29.13,"model_d_score":32.54,"tier":"Tier 3: Performers","quadrant":"Q4: Foundational Frontier (Low DFI, Low Income)"},
+      {"state_name":"Chhattisgarh","state_code":"CT","region":"Central","bank_account_pct":84.6,"branch_bc_density":52,"digital_payment_pct":33,"credit_deposit_ratio":61.4,"formal_credit_penetration":27,"wireless_broadband_density":58.4,"financial_literacy_pct":24,"nsdp_per_capita_inr":133897,"access_score":39.30,"usage_score":28.59,"infra_score":15.93,"dfi_index":29.81,"model_b_score":27.94,"model_c_score":28.20,"model_d_score":31.41,"tier":"Tier 4: Aspirants","quadrant":"Q4: Foundational Frontier (Low DFI, Low Income)"},
+      {"state_name":"Madhya Pradesh","state_code":"MP","region":"Central","bank_account_pct":82.1,"branch_bc_density":45,"digital_payment_pct":33,"credit_deposit_ratio":69.5,"formal_credit_penetration":28,"wireless_broadband_density":57.2,"financial_literacy_pct":24,"nsdp_per_capita_inr":140583,"access_score":32.61,"usage_score":33.07,"infra_score":15.82,"dfi_index":29.46,"model_b_score":27.17,"model_c_score":29.53,"model_d_score":29.39,"tier":"Tier 4: Aspirants","quadrant":"Q4: Foundational Frontier (Low DFI, Low Income)"},
+      {"state_name":"Tripura","state_code":"TR","region":"North-East","bank_account_pct":84.2,"branch_bc_density":55,"digital_payment_pct":31,"credit_deposit_ratio":49.8,"formal_credit_penetration":25,"wireless_broadband_density":59.4,"financial_literacy_pct":26,"nsdp_per_capita_inr":155000,"access_score":40.11,"usage_score":21.28,"infra_score":19.64,"dfi_index":27.54,"model_b_score":27.01,"model_c_score":22.72,"model_d_score":30.37,"tier":"Tier 4: Aspirants","quadrant":"Q4: Foundational Frontier (Low DFI, Low Income)"},
+      {"state_name":"Uttar Pradesh","state_code":"UP","region":"North","bank_account_pct":81.4,"branch_bc_density":39,"digital_payment_pct":32,"credit_deposit_ratio":54.2,"formal_credit_penetration":25,"wireless_broadband_density":56.8,"financial_literacy_pct":22,"nsdp_per_capita_inr":83636,"access_score":28.87,"usage_score":23.86,"infra_score":12.60,"dfi_index":23.36,"model_b_score":21.78,"model_c_score":22.61,"model_d_score":24.11,"tier":"Tier 4: Aspirants","quadrant":"Q4: Foundational Frontier (Low DFI, Low Income)"},
+      {"state_name":"Assam","state_code":"AS","region":"North-East","bank_account_pct":82.5,"branch_bc_density":47,"digital_payment_pct":28,"credit_deposit_ratio":56.2,"formal_credit_penetration":22,"wireless_broadband_density":51.8,"financial_literacy_pct":21,"nsdp_per_capita_inr":118500,"access_score":34.07,"usage_score":20.21,"infra_score":9.00,"dfi_index":22.82,"model_b_score":21.09,"model_c_score":20.74,"model_d_score":24.90,"tier":"Tier 4: Aspirants","quadrant":"Q4: Foundational Frontier (Low DFI, Low Income)"},
+      {"state_name":"Manipur","state_code":"MN","region":"North-East","bank_account_pct":74.6,"branch_bc_density":39,"digital_payment_pct":25,"credit_deposit_ratio":48.2,"formal_credit_penetration":19,"wireless_broadband_density":54.6,"financial_literacy_pct":23,"nsdp_per_capita_inr":98500,"access_score":19.38,"usage_score":13.06,"infra_score":13.04,"dfi_index":15.27,"model_b_score":15.16,"model_c_score":14.32,"model_d_score":16.22,"tier":"Tier 4: Aspirants","quadrant":"Q4: Foundational Frontier (Low DFI, Low Income)"},
+      {"state_name":"Arunachal Pradesh","state_code":"AR","region":"North-East","bank_account_pct":78.4,"branch_bc_density":43,"digital_payment_pct":27,"credit_deposit_ratio":34.8,"formal_credit_penetration":18,"wireless_broadband_density":56.2,"financial_literacy_pct":20,"nsdp_per_capita_inr":198000,"access_score":26.54,"usage_score":8.44,"infra_score":8.35,"dfi_index":14.75,"model_b_score":14.44,"model_c_score":12.04,"model_d_score":17.47,"tier":"Tier 4: Aspirants","quadrant":"Q4: Foundational Frontier (Low DFI, Low Income)"},
+      {"state_name":"Jharkhand","state_code":"JH","region":"East","bank_account_pct":79.2,"branch_bc_density":34,"digital_payment_pct":25,"credit_deposit_ratio":42.8,"formal_credit_penetration":19,"wireless_broadband_density":49.8,"financial_literacy_pct":19,"nsdp_per_capita_inr":86060,"access_score":23.51,"usage_score":10.49,"infra_score":5.48,"dfi_index":14.04,"model_b_score":13.16,"model_c_score":12.09,"model_d_score":16.00,"tier":"Tier 4: Aspirants","quadrant":"Q4: Foundational Frontier (Low DFI, Low Income)"},
+      {"state_name":"Meghalaya","state_code":"ML","region":"North-East","bank_account_pct":75.2,"branch_bc_density":36,"digital_payment_pct":22,"credit_deposit_ratio":39.5,"formal_credit_penetration":17,"wireless_broadband_density":53.2,"financial_literacy_pct":22,"nsdp_per_capita_inr":98838,"access_score":18.85,"usage_score":6.27,"infra_score":10.29,"dfi_index":11.48,"model_b_score":11.80,"model_c_score":9.59,"model_d_score":13.36,"tier":"Tier 4: Aspirants","quadrant":"Q4: Foundational Frontier (Low DFI, Low Income)"},
+      {"state_name":"Bihar","state_code":"BR","region":"East","bank_account_pct":76.8,"branch_bc_density":29,"digital_payment_pct":22,"credit_deposit_ratio":48.2,"formal_credit_penetration":15,"wireless_broadband_density":43.2,"financial_literacy_pct":18,"nsdp_per_capita_inr":54111,"access_score":17.87,"usage_score":8.28,"infra_score":1.34,"dfi_index":10.15,"model_b_score":9.16,"model_c_score":8.81,"model_d_score":11.69,"tier":"Tier 4: Aspirants","quadrant":"Q4: Foundational Frontier (Low DFI, Low Income)"},
+      {"state_name":"Nagaland","state_code":"NL","region":"North-East","bank_account_pct":63.8,"branch_bc_density":31,"digital_payment_pct":19,"credit_deposit_ratio":34.2,"formal_credit_penetration":15,"wireless_broadband_density":46.8,"financial_literacy_pct":17,"nsdp_per_capita_inr":135000,"access_score":0.63,"usage_score":0.00,"infra_score":1.87,"dfi_index":0.59,"model_b_score":0.83,"model_c_score":0.50,"model_d_score":0.69,"tier":"Tier 4: Aspirants","quadrant":"Q4: Foundational Frontier (Low DFI, Low Income)"}
+    ];
+    renderAll();
+  }
 
-        const tile = document.createElement('div');
-        tile.className = `state-cell p-2.5 rounded-xl border ${tier.border} ${tier.bg} cursor-pointer flex flex-col justify-between ${isSelected ? 'active-state ring-2 ring-blue-500' : ''}`;
-        tile.onclick = () => selectState(s.state_code);
+  function getScoreKey() {
+    if (currentModel === 'model_b') return 'model_b_score';
+    if (currentModel === 'model_c') return 'model_c_score';
+    if (currentModel === 'model_d') return 'model_d_score';
+    return 'dfi_index';
+  }
 
-        tile.innerHTML = `
-          <div class="flex items-center justify-between mb-1">
-            <span class="text-xs font-bold text-[var(--foreground)] truncate">${s.state_name}</span>
-            <span class="text-[10px] font-mono px-1 rounded bg-black/10 dark:bg-white/10 ${tier.text}">#${idx+1}</span>
-          </div>
-          <div class="flex items-baseline justify-between">
-            <span class="text-[11px] text-[var(--muted-foreground)]">${s.region}</span>
-            <span class="text-sm font-mono font-bold ${tier.text}">${score.toFixed(1)}</span>
-          </div>
-        `;
-        grid.appendChild(tile);
-      });
-    }
+  function setModel(modelKey) {
+    currentModel = modelKey;
+    ['model_a','model_b','model_c','model_d'].forEach(k => {
+      document.getElementById('btn-' + k).classList.toggle('active', k === modelKey);
+    });
+    const spearmanMap = { model_a:'1.0000', model_b:'0.9938', model_c:'0.9959', model_d:'0.9936' };
+    document.getElementById('model-spearman').innerText = spearmanMap[modelKey];
+    renderAll();
+  }
 
-    function renderQuadrants() {
-      const q1 = document.getElementById('quadrant-q1-chips');
-      const q2 = document.getElementById('quadrant-q2-chips');
-      const q3 = document.getElementById('quadrant-q3-chips');
-      const q4 = document.getElementById('quadrant-q4-chips');
+  function filterRegion(reg) {
+    currentRegion = reg;
+    document.querySelectorAll('.region-filter').forEach(btn => {
+      const label = btn.innerText.trim();
+      const match = (reg === 'ALL' && label === 'All Regions') || label === reg || (reg === 'UT' && label === 'UTs');
+      btn.classList.toggle('active', match);
+    });
+    renderGrid();
+  }
 
-      [q1, q2, q3, q4].forEach(el => el.innerHTML = '');
+  function getTier(score) {
+    if (score >= 75) return { color:'var(--marigold)', name:'Tier 1: Frontrunner' };
+    if (score >= 50) return { color:'var(--indigo)',   name:'Tier 2: Achiever' };
+    if (score >= 30) return { color:'var(--sage)',     name:'Tier 3: Performer' };
+    return { color:'var(--sealwax)', name:'Tier 4: Aspirant' };
+  }
 
-      stateData.forEach(s => {
-        const chip = document.createElement('button');
-        chip.className = `text-[10px] font-medium px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] hover:bg-black/10 dark:hover:bg-white/10 transition`;
-        chip.innerText = s.state_code;
-        chip.title = `${s.state_name}: Score ${s.dfi_index.toFixed(1)}, NSDP ₹${s.nsdp_per_capita_inr.toLocaleString()}`;
-        chip.onclick = () => selectState(s.state_code);
+  function renderGrid() {
+    const grid = document.getElementById('state-grid');
+    grid.innerHTML = '';
+    const scoreKey = getScoreKey();
+    const sorted = [...stateData].sort((a,b) => b[scoreKey] - a[scoreKey]);
+    const filtered = sorted.filter(s => currentRegion === 'ALL' || s.region === currentRegion);
 
-        if (s.quadrant.startsWith('Q1')) q1.appendChild(chip);
-        else if (s.quadrant.startsWith('Q2')) q2.appendChild(chip);
-        else if (s.quadrant.startsWith('Q3')) q3.appendChild(chip);
-        else if (s.quadrant.startsWith('Q4')) q4.appendChild(chip);
-      });
-    }
-
-    function selectState(code) {
-      selectedStateCode = code;
-      const s = stateData.find(x => x.state_code === code);
-      if (!s) return;
-
-      const scoreKey = getScoreKey();
-      const sorted = [...stateData].sort((a, b) => b[scoreKey] - a[scoreKey]);
-      const currentRank = sorted.findIndex(x => x.state_code === code) + 1;
+    filtered.forEach((s, idx) => {
       const score = s[scoreKey];
-      const tier = getTierColor(score);
+      const tier = getTier(score);
+      const card = document.createElement('div');
+      card.className = 'state-card' + (s.state_code === selectedStateCode ? ' selected' : '');
+      card.style.setProperty('--tier-color', tier.color);
+      card.onclick = () => selectState(s.state_code);
+      card.innerHTML = `
+        <div class="row1"><span class="name">${s.state_name}</span><span class="rank">#${idx+1}</span></div>
+        <div class="row2"><span class="region">${s.region}</span><span class="score">${score.toFixed(1)}</span></div>
+      `;
+      grid.appendChild(card);
+    });
+  }
 
-      document.getElementById('detail-state-name').innerText = s.state_name;
-      document.getElementById('detail-region').innerText = `${s.region} Region • NSDP Per Capita: ₹${s.nsdp_per_capita_inr.toLocaleString()}`;
-      document.getElementById('detail-rank').innerText = `#${currentRank}`;
-      document.getElementById('detail-score').innerText = `Score: ${score.toFixed(2)}`;
-      
-      const badge = document.getElementById('detail-tier-badge');
-      badge.innerText = tier.name;
-      badge.className = `px-2 py-0.5 rounded text-[11px] font-bold uppercase ${tier.bg} ${tier.text} border ${tier.border}`;
+  function renderQuadrants() {
+    const q1 = document.getElementById('quadrant-q1-chips');
+    const q2 = document.getElementById('quadrant-q2-chips');
+    const q3 = document.getElementById('quadrant-q3-chips');
+    const q4 = document.getElementById('quadrant-q4-chips');
+    [q1,q2,q3,q4].forEach(el => el.innerHTML = '');
 
-      // Bars
-      document.getElementById('bar-val-usage').innerText = `${s.usage_score.toFixed(1)} / 100`;
-      document.getElementById('bar-usage').style.width = `${s.usage_score}%`;
+    stateData.forEach(s => {
+      const chip = document.createElement('span');
+      chip.className = 'chip';
+      chip.innerText = s.state_code;
+      chip.title = `${s.state_name}: score ${s.dfi_index.toFixed(1)}, NSDP ₹${s.nsdp_per_capita_inr.toLocaleString()}`;
+      chip.onclick = () => selectState(s.state_code);
+      if (s.quadrant.startsWith('Q1')) q1.appendChild(chip);
+      else if (s.quadrant.startsWith('Q2')) q2.appendChild(chip);
+      else if (s.quadrant.startsWith('Q3')) q3.appendChild(chip);
+      else if (s.quadrant.startsWith('Q4')) q4.appendChild(chip);
+    });
+  }
 
-      document.getElementById('bar-val-access').innerText = `${s.access_score.toFixed(1)} / 100`;
-      document.getElementById('bar-access').style.width = `${s.access_score}%`;
+  function selectState(code) {
+    selectedStateCode = code;
+    const s = stateData.find(x => x.state_code === code);
+    if (!s) return;
 
-      document.getElementById('bar-val-infra').innerText = `${s.infra_score.toFixed(1)} / 100`;
-      document.getElementById('bar-infra').style.width = `${s.infra_score}%`;
+    const scoreKey = getScoreKey();
+    const sorted = [...stateData].sort((a,b) => b[scoreKey] - a[scoreKey]);
+    const currentRank = sorted.findIndex(x => x.state_code === code) + 1;
+    const score = s[scoreKey];
+    const tier = getTier(score);
 
-      // Metrics with Honest Proxy vs Direct Precision
-      document.getElementById('metric-acct').innerText = `${s.bank_account_pct.toFixed(1)}%`;
-      document.getElementById('metric-pay').innerText = `~${Math.round(s.digital_payment_pct)}%`;
-      document.getElementById('metric-cd').innerText = `${s.credit_deposit_ratio.toFixed(1)}%`;
-      document.getElementById('metric-nsdp').innerText = `₹${s.nsdp_per_capita_inr.toLocaleString()}`;
+    document.getElementById('detail-state-name').innerText = s.state_name;
+    document.getElementById('detail-region').innerText = `${s.region} region · NSDP per capita ₹${s.nsdp_per_capita_inr.toLocaleString()}`;
+    document.getElementById('detail-rank').innerText = `#${currentRank}`;
+    document.getElementById('detail-score').innerText = `Score: ${score.toFixed(2)}`;
 
-      // Recommendation
-      const rec = recommendations[code] || `Focus on balancing physical correspondent touchpoint density with digital payment onboarding to unlock untapped regional GDP velocity.`;
-      document.getElementById('detail-recommendation').innerText = rec;
+    const badge = document.getElementById('detail-tier-badge');
+    badge.innerText = tier.name;
+    badge.style.setProperty('--tier-color', tier.color);
+    badge.style.borderColor = tier.color;
+    badge.style.color = tier.color;
 
-      renderGrid();
-    }
+    document.getElementById('bar-val-usage').innerText = `${s.usage_score.toFixed(1)} / 100`;
+    document.getElementById('bar-usage').style.width = `${s.usage_score}%`;
+    document.getElementById('bar-val-access').innerText = `${s.access_score.toFixed(1)} / 100`;
+    document.getElementById('bar-access').style.width = `${s.access_score}%`;
+    document.getElementById('bar-val-infra').innerText = `${s.infra_score.toFixed(1)} / 100`;
+    document.getElementById('bar-infra').style.width = `${s.infra_score}%`;
 
-    function selectStateByName(name) {
-      const s = stateData.find(x => x.state_name.toLowerCase().includes(name.toLowerCase()));
-      if (s) selectState(s.state_code);
-    }
+    document.getElementById('metric-acct').innerText = `${s.bank_account_pct.toFixed(1)}%`;
+    document.getElementById('metric-pay').innerText = `~${Math.round(s.digital_payment_pct)}%`;
+    document.getElementById('metric-cd').innerText = `${s.credit_deposit_ratio.toFixed(1)}%`;
+    document.getElementById('metric-nsdp').innerText = `₹${s.nsdp_per_capita_inr.toLocaleString()}`;
 
-    function renderAll() {
-      renderGrid();
-      renderQuadrants();
-      selectState(selectedStateCode);
-    }
+    const rec = recommendations[code] || 'Focus on balancing physical correspondent touchpoint density with digital payment onboarding to unlock untapped regional GDP velocity.';
+    document.getElementById('detail-recommendation').innerText = rec;
 
-    window.onload = loadData;
-  </script>
+    renderGrid();
+  }
+
+  function selectStateByName(name) {
+    const s = stateData.find(x => x.state_name.toLowerCase().includes(name.toLowerCase()));
+    if (s) selectState(s.state_code);
+  }
+
+  function renderAll() {
+    renderGrid();
+    renderQuadrants();
+    selectState(selectedStateCode);
+  }
+
+  window.onload = loadData;
+</script>
 </body>
 </html>
