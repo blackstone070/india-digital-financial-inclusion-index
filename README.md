@@ -1,5 +1,7 @@
 # Indian State-Level Digital Financial Inclusion (DFI) Index & Strategic Landscaping Study
 
+> **Data status:** the state-level figures in this repository were entered by hand and have not been checked against the named sources. Treat the scores and rankings as a demonstration of the method, not as findings.
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![Benchmark: RBI FI-Index](https://img.shields.io/badge/Benchmark-RBI%20FI--Index-orange.svg)](https://rbi.org.in/)
@@ -30,7 +32,7 @@ This repository includes a standalone, zero-dependency interactive dashboard (`i
 - **Economic Prosperity vs. Inclusion Matrix**: 4-quadrant taxonomy isolating high-yield commercial targets.
 - **Sensitivity Weighting Simulator**: Real-time rank shift telemetry across RBI baseline, Fintech Usage-heavy, Equal, and Access-heavy models.
 
-🔗 **[Live Interactive Demo](https://<your-username>.github.io/<your-repo-name>/)** *(Enable GitHub Pages from repo settings)*
+🔗 **[Live Interactive Demo](https://blackstone070.github.io/india-digital-financial-inclusion-index/)**
 
 ---
 
@@ -81,7 +83,7 @@ $$\text{Opportunity Gap}_i = \text{Normalized NSDP Per Capita}_i - \text{DFI-Ind
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/<your-username>/india-digital-financial-inclusion-index.git
+git clone https://github.com/blackstone070/india-digital-financial-inclusion-index.git
 cd india-digital-financial-inclusion-index
 
 # 2. Install dependencies
